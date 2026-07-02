@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="540" height="440" viewBox="0 0 540 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b7fff" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+  <rect width="540" height="440" rx="32" fill="url(#bg)" />
+  <path d="M0 380 Q270 300 540 380 V440 H0 Z" fill="#111827" />
+  <path d="M60 375 H480" stroke="#334155" stroke-width="4" />
+  <path d="M80 360 H130 V310 H80 Z" fill="#1f2937" />
+  <path d="M410 365 H460 V315 H410 Z" fill="#1f2937" />
+  <circle cx="210" cy="140" r="40" fill="#ffb86c" />
+  <path d="M195 180 C180 210 180 250 195 280 C210 310 240 310 255 280 C270 250 270 210 255 180 Z" fill="#ffb86c" />
+  <path d="M190 175 C160 195 145 245 155 285" stroke="#ffb86c" stroke-width="20" stroke-linecap="round" fill="none" />
+  <path d="M260 175 C290 195 305 245 295 285" stroke="#ffb86c" stroke-width="20" stroke-linecap="round" fill="none" />
+  <circle cx="360" cy="120" r="36" fill="#ffd7b1" />
+  <path d="M345 160 C330 190 325 230 335 260 C345 290 375 290 385 260 C395 230 390 190 375 160 Z" fill="#ffd7b1" />
+  <path d="M340 155 C305 170 280 225 295 270" stroke="#ffd7b1" stroke-width="22" stroke-linecap="round" fill="none" />
+  <path d="M380 155 C415 170 440 225 425 270" stroke="#ffd7b1" stroke-width="22" stroke-linecap="round" fill="none" />
+  <path d="M234 210 C200 245 185 330 195 360" stroke="#1f2937" stroke-width="26" stroke-linecap="round" fill="none" />
+  <path d="M348 210 C382 245 397 330 387 360" stroke="#1f2937" stroke-width="26" stroke-linecap="round" fill="none" />
+  <path d="M172 320 H320" stroke="#ff6b35" stroke-width="18" stroke-linecap="round" />
+  <path d="M180 325 H313" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+  <path d="M180 345 H313" stroke="#fbbf24" stroke-width="10" stroke-linecap="round" opacity="0.4" />
+  <rect x="110" y="80" width="90" height="120" rx="28" fill="#334155" />
+  <rect x="340" y="90" width="88" height="104" rx="26" fill="#334155" />
+  <path d="M95 160 C130 130 180 130 215 160" stroke="#334155" stroke-width="18" stroke-linecap="round" />
+  <path d="M360 158 C395 128 445 128 480 158" stroke="#334155" stroke-width="18" stroke-linecap="round" />
+  <circle cx="130" cy="108" r="18" fill="#ff9f6f" />
+  <circle cx="382" cy="107" r="18" fill="#ff9f6f" />
+  <text x="50%" y="42" fill="#ffffff" font-size="24" font-family="Segoe UI, sans-serif" text-anchor="middle" font-weight="600">MULTIGYM</text>
+  <path d="M200 380 L280 340" stroke="#5b7fff" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+  <path d="M340 360 L430 330" stroke="#ff6b35" stroke-width="14" stroke-linecap="round" opacity="0.55" />
+</svg>
