@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\SaaS\Tenant\Traits\HasTenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,7 +11,7 @@ use Carbon\Carbon;
 
 class Member extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'user_id',
@@ -48,7 +49,16 @@ class Member extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // 🔥 FIXED: Attendance relation (IMPORTANT for your issue)
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'member_id');
+    }
+
+    public function workoutPlans(): HasMany
+    {
+        return $this->hasMany(WorkoutPlan::class, 'member_id');
+    }
+
     public function attendances(): HasMany
     {
         return $this->hasMany(Attendance::class, 'member_id');

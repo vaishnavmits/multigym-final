@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\SaaS\Tenant\Traits\HasTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Membership extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
         'gym_id',

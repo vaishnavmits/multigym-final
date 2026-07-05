@@ -10,18 +10,21 @@ use Illuminate\Support\Facades\Hash;
 
 class TrainerController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\Trainer::class, 'trainer');
+    }
     public function index()
     {
-        if (auth()->user()->role === 'owner') {
-            $trainers = Trainer::where('gym_id', auth()->user()->gym_id)->get();
-        } else {
-            $trainers = Trainer::all();
-        }
+        $trainers = Trainer::all();
+
         return view('trainers.index', compact('trainers'));
     }
 
     public function create()
     {
+        $this->authorize('create', \App\Models\Trainer::class);
+
         $gyms = Gym::all();
         return view('trainers.create', compact('gyms'));
     }
@@ -36,9 +39,9 @@ class TrainerController extends Controller
             'specialization' => 'required'
         ]);
 
-        $gymId = (auth()->user()->role === 'owner')
-            ? auth()->user()->gym_id
-            : $request->gym_id;
+        $this->authorize('create', \App\Models\Trainer::class);
+
+        $gymId = auth()->user()->isPlatformAdmin() ? $request->gym_id : auth()->user()->gym_id;
 
         if (!$gymId) {
             return back()->withInput()->with('error', 'Please assign a gym first.');
@@ -74,26 +77,22 @@ class TrainerController extends Controller
             ]);
     }
 
-    public function show(string $id)
+    public function show(Trainer $trainer)
     {
-        $trainer = Trainer::findOrFail($id);
         return view('trainers.show', compact('trainer'));
     }
 
-    public function edit(string $id)
+    public function edit(Trainer $trainer)
     {
-        $trainer = Trainer::findOrFail($id);
         $gyms = Gym::all();
         return view('trainers.edit', compact('trainer', 'gyms'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, Trainer $trainer)
     {
-        $trainer = Trainer::findOrFail($id);
+        $this->authorize('update', $trainer);
 
-        $gymId = (auth()->user()->role === 'owner')
-            ? auth()->user()->gym_id
-            : $request->gym_id;
+        $gymId = auth()->user()->isPlatformAdmin() ? $request->gym_id : auth()->user()->gym_id;
 
         $trainer->update([
             'gym_id' => $gymId,
@@ -108,9 +107,9 @@ class TrainerController extends Controller
             ->with('success', 'Trainer Updated Successfully');
     }
 
-    public function destroy(string $id)
+    public function destroy(Trainer $trainer)
     {
-        $trainer = Trainer::findOrFail($id);
+        $this->authorize('delete', $trainer);
 
         if ($trainer->user_id) {
             User::find($trainer->user_id)?->delete();

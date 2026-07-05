@@ -4,888 +4,826 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>MultiGym - Transform Your Fitness Journey</title>
+    <title>MultiGym SaaS | Manage Your Gym Smarter</title>
+    <meta name="description" content="Complete cloud-based Gym Management Software for gyms of every size." />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root {
-            --primary: #ff6b35;
-            --dark: #1a1a1a;
-            --light: #f5f5f5;
+            --bg: #050816;
+            --panel: rgba(9, 14, 30, 0.82);
+            --panel-strong: rgba(11, 18, 38, 0.96);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e5eef9;
+            --muted: #93a4bf;
+            --accent: #22d3ee;
+            --accent-2: #38bdf8;
+            --accent-3: #67e8f9;
+            --success: #34d399;
         }
-        
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
+            margin: 0;
+            background:
+                radial-gradient(circle at top left, rgba(34, 211, 238, 0.14), transparent 26%),
+                radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 22%),
+                linear-gradient(135deg, #020617 0%, #081122 45%, #030712 100%);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         }
-        
-        .nav-bar {
-            background: var(--dark);
-            padding: 1rem 0;
+
+        a { color: inherit; }
+
+        .shell {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shell::before,
+        .shell::after {
+            content: '';
+            position: fixed;
+            inset: auto;
+            width: 24rem;
+            height: 24rem;
+            border-radius: 999px;
+            filter: blur(70px);
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .shell::before {
+            top: -6rem;
+            left: -6rem;
+            background: var(--accent);
+        }
+
+        .shell::after {
+            right: -6rem;
+            top: 10rem;
+            background: var(--accent-2);
+        }
+
+        .container {
+            width: min(1180px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+
+        .topbar {
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 50;
+            backdrop-filter: blur(22px);
+            background: rgba(2, 6, 23, 0.72);
+            border-bottom: 1px solid var(--border);
         }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+
+        .topbar-inner {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
         }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        
-        .nav-links {
+
+        .brand {
             display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: white;
+            align-items: center;
+            gap: 0.85rem;
             text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
         }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            padding: 0.6rem 1.5rem;
-            border-radius: 0.3rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-        
-        .btn-primary:hover {
-            background: #e55a2b;
-        }
-        
-        .btn-outline {
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            padding: 0.6rem 1.5rem;
-            border-radius: 0.3rem;
-            text-decoration: none;
-            cursor: pointer;
-            background: transparent;
-            transition: all 0.3s;
-        }
-        
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
-        }
-        
-        .hero-section {
-            background: linear-gradient(rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.7)), 
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a1a" width="1200" height="600"/></svg>');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 100px 20px;
-            text-align: center;
-        }
-        
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
+
+        .brand-mark {
+            width: 2.75rem;
+            height: 2.75rem;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 2rem;
+            place-items: center;
+            border-radius: 0.9rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #04111f;
+            font-weight: 800;
+            box-shadow: 0 18px 38px rgba(34, 211, 238, 0.18);
         }
-        
-        .hero-copy {
-            text-align: left;
+
+        .brand-text strong,
+        .brand-text span {
+            display: block;
+            line-height: 1.1;
         }
-        
-        .hero-copy h1 {
-            font-size: 3rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-        
-        .hero-visual {
+
+        .brand-text strong { font-size: 1rem; }
+        .brand-text span { color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
+
+        .nav {
             display: flex;
-            justify-content: center;
             align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
         }
-        
-        .hero-card {
-            width: 100%;
-            max-width: 450px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.18);
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .nav a:hover { color: #fff; }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 999px;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .button:hover { transform: translateY(-1px); }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #04111f;
+            box-shadow: 0 18px 40px rgba(34, 211, 238, 0.18);
+        }
+
+        .button-secondary {
+            border: 1px solid rgba(255,255,255,0.10);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+        }
+
+        .button-ghost {
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            background: rgba(34, 211, 238, 0.06);
+            color: #d9fbff;
+        }
+
+        .hero {
+            padding: 5.5rem 0 4rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 2rem;
+            align-items: center;
+            grid-template-columns: 1.05fr 0.95fr;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(34, 211, 238, 0.18);
+            background: rgba(34, 211, 238, 0.08);
+            color: #c9fbff;
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 1rem 0 0;
+            font-size: clamp(3rem, 6vw, 5.6rem);
+            line-height: 0.95;
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            max-width: 44rem;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 2.25rem;
+        }
+
+        .meta-card,
+        .feature-card,
+        .pricing-card,
+        .info-card,
+        .demo-panel,
+        .contact-panel {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 80px rgba(2, 6, 23, 0.36);
+        }
+
+        .meta-card {
+            border-radius: 1.35rem;
+            padding: 1rem 1.1rem;
+        }
+
+        .meta-card strong {
+            display: block;
+            font-size: 1.5rem;
+        }
+
+        .meta-card span { color: var(--muted); font-size: 0.88rem; }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .dashboard {
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: linear-gradient(180deg, rgba(12, 18, 35, 0.95), rgba(5, 10, 24, 0.98));
+            padding: 1.15rem;
+            box-shadow: 0 40px 120px rgba(2, 6, 23, 0.55);
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.1rem;
+            border-radius: 1.4rem;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            border-radius: 999px;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .pill.live {
+            background: rgba(52, 211, 153, 0.12);
+            color: #b6f8dd;
+            border: 1px solid rgba(52, 211, 153, 0.15);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-tile,
+        .feature-card,
+        .pricing-card,
+        .info-card,
+        .contact-panel {
             border-radius: 1.5rem;
+        }
+
+        .stat-tile {
             padding: 1rem;
-            box-shadow: 0 22px 90px rgba(0,0,0,0.35);
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.07);
         }
-        
-        .hero-image {
-            width: 100%;
+
+        .stat-tile strong {
             display: block;
+            font-size: 1.4rem;
+            margin-bottom: 0.35rem;
         }
-        
-        .hero-image svg {
-            width: 100%;
-            height: auto;
+
+        .stat-tile span { color: var(--muted); font-size: 0.85rem; }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(2rem, 3vw, 3rem);
+            letter-spacing: -0.04em;
+        }
+
+        .section-head p { margin: 0; color: var(--muted); max-width: 44rem; line-height: 1.75; }
+
+        .feature-grid,
+        .pricing-grid,
+        .demo-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .feature-card,
+        .pricing-card,
+        .info-card,
+        .contact-panel,
+        .demo-panel {
+            padding: 1.35rem;
+            background: rgba(9, 14, 30, 0.86);
+        }
+
+        .feature-card h3,
+        .pricing-card h3,
+        .info-card h3,
+        .demo-panel h3,
+        .contact-panel h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .muted { color: var(--muted); line-height: 1.75; }
+
+        .feature-list,
+        .plan-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .feature-list li,
+        .plan-list li {
+            display: flex;
+            align-items: start;
+            gap: 0.55rem;
+            color: #dbe7f5;
+            line-height: 1.55;
+        }
+
+        .feature-list li::before,
+        .plan-list li::before {
+            content: '✓';
+            color: var(--success);
+            margin-top: 0.05rem;
+            font-weight: 800;
+        }
+
+        .plan-price {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .plan-price div {
+            border: 1px solid rgba(255,255,255,0.07);
+            background: rgba(255,255,255,0.035);
+            border-radius: 1rem;
+            padding: 0.9rem;
+        }
+
+        .plan-price strong {
             display: block;
+            font-size: 1.25rem;
+            margin-top: 0.25rem;
         }
-        
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-start;
-            flex-wrap: wrap;
-        }
-        
-        .hero-content .highlight {
-            color: var(--primary);
-        }
-        
-        .hero-content p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .stats-section {
-            display: flex;
-            gap: 3rem;
-            justify-content: center;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-        
-        .stat {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--primary);
-        }
-        
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-        
-        section {
-            padding: 80px 20px;
-        }
-        
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        
-        .section-header h2 {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-        
-        .section-header .breadcrumb {
-            color: var(--primary);
-            font-size: 0.9rem;
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        
-        .feature-card {
-            text-align: center;
-            padding: 2rem;
-        }
-        
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 1.5rem;
-        }
-        
-        .feature-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-        
-        .programs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-        
-        .program-card {
-            background: white;
-            border-radius: 0.5rem;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .program-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .program-image {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: white;
-        }
-        
-        .program-content {
-            padding: 1.5rem;
-        }
-        
-        .program-content h3 {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .program-content p {
-            color: #666;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-        
-        .program-link {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: bold;
-        }
-        
-        .pricing-section {
-            background: var(--light);
-        }
-        
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .pricing-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 0.5rem;
-            text-align: center;
-            border: 2px solid #e0e0e0;
-            transition: border 0.3s;
-        }
-        
+
         .pricing-card.featured {
-            border-color: var(--primary);
-            transform: scale(1.05);
+            border-color: rgba(34, 211, 238, 0.32);
+            background: linear-gradient(180deg, rgba(11, 22, 44, 0.95), rgba(8, 14, 29, 0.96));
+            transform: translateY(-6px);
         }
-        
-        .pricing-card:hover {
-            border-color: var(--primary);
-        }
-        
-        .price {
-            font-size: 2rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin: 1rem 0;
-        }
-        
-        .price-period {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .pricing-features {
-            list-style: none;
-            margin: 2rem 0;
-            text-align: left;
-        }
-        
-        .pricing-features li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #f0f0f0;
-            color: #666;
-        }
-        
-        .trainers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .trainer-card {
-            text-align: center;
-        }
-        
-        .trainer-image {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 0.5rem;
-            display: flex;
+
+        .badge {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            border-radius: 999px;
+            padding: 0.35rem 0.7rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c6f7ff;
+            border: 1px solid rgba(34, 211, 238, 0.18);
+            background: rgba(34, 211, 238, 0.08);
         }
-        
-        .trainer-card h3 {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-        
-        .trainer-card p {
-            color: #666;
-            font-size: 0.9rem;
-        }
-        
-        .contact-section {
-            background: var(--dark);
-            color: white;
-        }
-        
-        .contact-content {
+
+        .pricing-card .button { width: 100%; margin-top: 1.15rem; }
+
+        .split {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 1rem;
+            align-items: stretch;
         }
-        
-        .contact-info h3 {
-            margin-bottom: 2rem;
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 1rem;
         }
-        
-        .contact-item {
-            margin-bottom: 2rem;
+
+        .contact-grid form {
+            display: grid;
+            gap: 0.9rem;
         }
-        
-        .contact-item strong {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--primary);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-        
-        .form-group input,
-        .form-group textarea {
+
+        .contact-grid input,
+        .contact-grid textarea {
             width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 0.3rem;
-            font-family: inherit;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+            padding: 0.95rem 1rem;
+            font: inherit;
         }
-        
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-        
+
+        .contact-grid textarea { min-height: 140px; resize: vertical; }
+
         .footer {
-            background: #0d0d0d;
-            color: #999;
-            padding: 3rem 20px;
-            border-top: 1px solid #333;
+            border-top: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.78);
+            margin-top: 2rem;
         }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
+
+        .footer-inner {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            grid-template-columns: 1.1fr 0.9fr 0.9fr;
+            gap: 1rem;
+            padding: 2rem 0;
         }
-        
-        .footer-section h4 {
-            color: white;
-            margin-bottom: 1rem;
-        }
-        
+
         .footer-links {
-            list-style: none;
-        }
-        
-        .footer-links a {
-            color: #999;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-        
-        .footer-links a:hover {
-            color: var(--primary);
-        }
-        
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid #333;
-        }
-        
-        .about-content {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
+            gap: 0.6rem;
         }
-        
-        .about-image {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: white;
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
         }
-        
-        .about-text h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+
+        .footer-links a:hover { color: #fff; }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            padding: 1rem 0 1.5rem;
+            font-size: 0.9rem;
         }
-        
-        .about-highlights {
-            list-style: none;
-            margin-top: 1.5rem;
-        }
-        
-        .about-highlights li {
-            padding: 0.5rem 0;
-            color: #666;
-        }
-        
-        .about-highlights li:before {
-            content: "✓ ";
-            color: var(--primary);
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-        
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .section-header h2 {
-                font-size: 1.8rem;
-            }
-            
-            .contact-content {
+
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .split,
+            .contact-grid,
+            .feature-grid,
+            .pricing-grid,
+            .demo-grid,
+            .footer-inner {
                 grid-template-columns: 1fr;
             }
-            
-            .about-content {
+
+            .hero-meta,
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            .nav { gap: 0.85rem; }
+
+            .hero { padding-top: 3.5rem; }
+
+            .hero-meta,
+            .dashboard-grid {
                 grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+<div class="shell">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#home" class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-text">
+                    <strong>MultiGym SaaS</strong>
+                    <span>Commercial gym platform</span>
+                </div>
+            </a>
 
-    <!-- Navigation -->
-    <nav class="nav-bar">
-        <div class="nav-container">
-            <div class="logo">M MULTIGYM</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#programs">Programs</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div style="display: flex; gap: 1rem;">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="btn-primary">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" style="color: white; text-decoration: none;">Log in</a>
-                @endauth
+            <nav class="nav" aria-label="Primary">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#demo">Demo</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="actions">
+                <a href="{{ route('platform.login') }}" class="button button-secondary">Login</a>
+                <a href="{{ route('platform.register') }}" class="button button-primary">Start Free Trial</a>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-        <div class="hero-content">
-            <div class="hero-copy">
-                <span style="color: var(--primary); font-size: 0.9rem;">GET THE STRONGEST EXPERTISE</span>
-                <h1>Stronger Body.<br><span class="highlight">Better Life.</span></h1>
-                <p>Transform your body and mind with our world-class gym facilities, expert trainers and personalized programs.</p>
-                <div class="hero-buttons">
-                    <button class="btn-primary">Get Started</button>
-                    <button class="btn-outline">Explore Programs</button>
-                </div>
-                <div class="stats-section">
-                    <div class="stat">
-                        <div class="stat-number">{{ $totalMembers }}+</div>
-                        <div class="stat-label">Active Members</div>
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Cloud-based gym management software</span>
+                    <h1>Manage Your Gym Smarter</h1>
+                    <p>Complete cloud-based Gym Management Software for gyms of every size. Launch faster, onboard clients with confidence, and run member operations from one secure SaaS platform.</p>
+                    <div class="hero-actions">
+                        <a href="{{ route('platform.register') }}" class="button button-primary">Start Free Trial</a>
+                        <a href="{{ route('platform.demo') }}" class="button button-secondary">Book Live Demo</a>
+                        <a href="#pricing" class="button button-ghost">View Pricing</a>
                     </div>
-                    <div class="stat">
-                        <div class="stat-number">{{ $totalTrainers }}+</div>
-                        <div class="stat-label">Expert Trainers</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">{{ $memberships->count() }}</div>
-                        <div class="stat-label">Membership Plans</div>
+                    <div class="hero-meta">
+                        <div class="meta-card">
+                            <strong>24/7</strong>
+                            <span>Cloud access</span>
+                        </div>
+                        <div class="meta-card">
+                            <strong>Multi-role</strong>
+                            <span>Owner, trainer, manager, member</span>
+                        </div>
+                        <div class="meta-card">
+                            <strong>Scale</strong>
+                            <span>Built for thousands of gyms</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-card">
-                    <img src="{{ asset('images/hero-gym.svg') }}" alt="Gym man and gym" class="hero-image" />
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="breadcrumb">Home / About Us</span>
-                <h2>About Us</h2>
+                <div class="hero-visual">
+                    <div class="dashboard">
+                        <div class="dashboard-top">
+                            <div>
+                                <div class="badge">Platform overview</div>
+                                <h2 style="margin:0.8rem 0 0;font-size:1.45rem;letter-spacing:-0.03em;">Live operations snapshot</h2>
+                            </div>
+                            <span class="pill live">Live</span>
+                        </div>
+                        <div class="dashboard-grid">
+                            <div class="stat-tile">
+                                <strong>Onboarding</strong>
+                                <span>Gym, owner, subscription, branch and settings in one flow.</span>
+                            </div>
+                            <div class="stat-tile">
+                                <strong>Protection</strong>
+                                <span>Tenant isolation, plan locks and permission-aware dashboards.</span>
+                            </div>
+                            <div class="stat-tile">
+                                <strong>Commerce</strong>
+                                <span>Membership billing, coupons, invoices and payments.</span>
+                            </div>
+                            <div class="stat-tile">
+                                <strong>Growth</strong>
+                                <span>Analytics, reports, demo account and super admin tools.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="about-content">
-                <div class="about-image">💪 MULTIGYM</div>
-                <div class="about-text">
-                    <h3>We Help You Become<br>The <span style="color: var(--primary);">Best Version</span> Of You</h3>
-                    <p>At MultiGym, we're dedicated to helping you achieve your fitness goals through state-of-the-art facilities, experienced trainers, and personalized coaching.</p>
-                    <ul class="about-highlights">
-                        <li>Expert & Certified Trainers</li>
-                        <li>Personalized Training Programs</li>
-                        <li>Supportive Community</li>
-                        <li>Advanced Equipment</li>
+        </section>
+
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="badge">Why MultiGym</div>
+                        <h2 style="margin-top:0.8rem;">Built for SaaS onboarding, tenant isolation and role-based operations.</h2>
+                    </div>
+                    <p>Convert visitors into paying gym customers with a polished signup journey, then keep each tenant secure with middleware, policies and subscription-aware feature controls.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Commercial onboarding</h3>
+                        <p class="muted">A guided registration flow for subscription selection, gym details, owner account creation, domain choice and payment setup.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Feature locking</h3>
+                        <p class="muted">Enable or disable inventory, payroll, POS, ecommerce, API and white-label capabilities by plan.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Multi-dashboard architecture</h3>
+                        <p class="muted">Separate dashboards for platform admin, gym owner, manager, trainer, receptionist and member roles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="pricing">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="badge">Pricing</div>
+                        <h2 style="margin-top:0.8rem;">Choose the plan that matches your growth stage.</h2>
+                    </div>
+                    <p>Each plan includes monthly and yearly pricing, clear limits, and a conversion path to /platform/register instead of member login.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <article class="pricing-card">
+                        <div class="badge">Starter</div>
+                        <h3 style="margin-top:0.9rem;">Starter</h3>
+                        <p class="muted">For small gyms that need the essentials without overhead.</p>
+                        <div class="plan-price">
+                            <div>
+                                <span class="muted">Monthly Price</span>
+                                <strong>$49</strong>
+                            </div>
+                            <div>
+                                <span class="muted">Yearly Price</span>
+                                <strong>$490</strong>
+                            </div>
+                        </div>
+                        <ul class="plan-list">
+                            <li>Up to 250 members</li>
+                            <li>Up to 5 trainers</li>
+                            <li>1 branch</li>
+                            <li>Member management, attendance, payments and reports</li>
+                            <li>Inventory, payroll, POS and ecommerce disabled</li>
+                        </ul>
+                        <a href="{{ route('platform.register') }}" class="button button-secondary">Choose Plan</a>
+                    </article>
+
+                    <article class="pricing-card featured">
+                        <div class="badge">Popular</div>
+                        <h3 style="margin-top:0.9rem;">Professional</h3>
+                        <p class="muted">For growing gyms that need broader ops and smarter reporting.</p>
+                        <div class="plan-price">
+                            <div>
+                                <span class="muted">Monthly Price</span>
+                                <strong>$99</strong>
+                            </div>
+                            <div>
+                                <span class="muted">Yearly Price</span>
+                                <strong>$990</strong>
+                            </div>
+                        </div>
+                        <ul class="plan-list">
+                            <li>Up to 1,000 members</li>
+                            <li>Up to 20 trainers</li>
+                            <li>3 branches</li>
+                            <li>Inventory, payroll and advanced reports enabled</li>
+                            <li>Feature-limited API and ecommerce</li>
+                        </ul>
+                        <a href="{{ route('platform.register') }}" class="button button-primary">Choose Plan</a>
+                    </article>
+
+                    <article class="pricing-card">
+                        <div class="badge">Enterprise</div>
+                        <h3 style="margin-top:0.9rem;">Enterprise</h3>
+                        <p class="muted">For multi-branch operators that need white-label scale.</p>
+                        <div class="plan-price">
+                            <div>
+                                <span class="muted">Monthly Price</span>
+                                <strong>$199</strong>
+                            </div>
+                            <div>
+                                <span class="muted">Yearly Price</span>
+                                <strong>$1,990</strong>
+                            </div>
+                        </div>
+                        <ul class="plan-list">
+                            <li>Unlimited members and trainers</li>
+                            <li>Multiple branches</li>
+                            <li>Full analytics and API access</li>
+                            <li>Custom domain and white-label branding</li>
+                            <li>Merchandise store and online sales</li>
+                        </ul>
+                        <a href="{{ route('platform.register') }}" class="button button-secondary">Choose Plan</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="demo">
+            <div class="container split">
+                <div class="demo-panel">
+                    <div class="badge">Demo system</div>
+                    <h2 style="margin:0.9rem 0 0;font-size:2rem;letter-spacing:-0.04em;">Book Demo, Watch Demo and Demo Login are all available from the public site.</h2>
+                    <p class="muted" style="margin-top:0.9rem;">Demo Login safely creates or reuses demo gym records and routes users into the owner dashboard without touching production data.</p>
+                    <div class="hero-actions" style="margin-top:1.5rem;">
+                        <a href="{{ route('platform.demo') }}" class="button button-secondary">Book Demo</a>
+                        <a href="{{ route('platform.demo') }}" class="button button-ghost">Watch Demo</a>
+                        <a href="{{ route('platform.demo-login') }}" class="button button-primary">Demo Login</a>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>White-label ready</h3>
+                    <p class="muted">Premium customers can own their domain, branding, logo, theme, login experience and email templates.</p>
+                    <ul class="feature-list">
+                        <li>Custom domain or free subdomain</li>
+                        <li>Own login page and email templates</li>
+                        <li>Own logo, theme and brand assets</li>
+                        <li>Platform admin sees all tenant revenue and analytics</li>
                     </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
-    <section style="background: var(--light);">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Everything You Need to Achieve<br><span style="color: var(--primary);">Your Fitness Goals</span></h2>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Modern Equipment</h3>
-                    <p>Train with the latest and most advanced gym equipment and machines.</p>
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="badge">Contact</div>
+                        <h2 style="margin-top:0.8rem;">Talk to the team before you launch.</h2>
+                    </div>
+                    <p>Need help with pricing, onboarding, migration or a custom deployment? Reach out before you start your trial.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👨‍🏫</div>
-                    <h3>Expert Trainers</h3>
-                    <p>Get guidance from certified and experienced fitness trainers.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🥗</div>
-                    <h3>Nutrition Plans</h3>
-                    <p>Personalized diet plans to support your fitness goals.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Track Progress</h3>
-                    <p>Track your progress and monitor your fitness journey with our app.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Programs Section -->
-    <section id="programs">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="breadcrumb">Home / Programs</span>
-                <h2>Our Programs</h2>
-                <p style="color: #666; margin-top: 1rem;">Programs for every goal</p>
-            </div>
-            <div class="programs-grid">
-                <div class="program-card">
-                    <div class="program-image">💪</div>
-                    <div class="program-content">
-                        <h3>Strength Training</h3>
-                        <p>Build muscle and increase your strength with our comprehensive strength training programs.</p>
+                <div class="contact-grid">
+                    <div class="contact-panel">
+                        <h3>Commercial support</h3>
+                        <p class="muted">We support gym owners, franchise operators and internal platform teams with guided onboarding and implementation assistance.</p>
+                        <div class="feature-list" style="margin-top:1rem;">
+                            <li>sales@multigym.com</li>
+                            <li>+1 (555) 123-4567</li>
+                            <li>Monday to Friday, 9:00 AM - 6:00 PM</li>
+                        </div>
                     </div>
-                </div>
-                <div class="program-card">
-                    <div class="program-image">🏃</div>
-                    <div class="program-content">
-                        <h3>Weight Loss</h3>
-                        <p>Achieve your ideal weight with our proven weight loss and fitness programs.</p>
-                    </div>
-                </div>
-                <div class="program-card">
-                    <div class="program-image">🤸</div>
-                    <div class="program-content">
-                        <h3>Cardio Fitness</h3>
-                        <p>Improve your cardiovascular health and stamina with our cardio programs.</p>
-                    </div>
-                </div>
-                <div class="program-card">
-                    <div class="program-image">🥋</div>
-                    <div class="program-content">
-                        <h3>Martial Arts</h3>
-                        <p>Learn self-defense and martial arts techniques from experienced instructors.</p>
+                    <div class="contact-panel">
+                        <form>
+                            <input type="text" placeholder="Your name">
+                            <input type="email" placeholder="Your email">
+                            <textarea placeholder="Tell us about your gym or rollout"></textarea>
+                            <button type="button" class="button button-primary" style="width:100%;">Send Message</button>
+                        </form>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing-section">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Pricing Plans</h2>
-                <p style="color: #666; margin-top: 1rem;">Choose the plan that's right for you</p>
-            </div>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <h3>Gold</h3>
-                    <div class="price">$1000<span class="price-period">/year</span></div>
-                    <ul class="pricing-features">
-                        <li>✓ Gym Access</li>
-                        <li>✓ Locker Facility</li>
-                        <li>✓ Basic Equipment</li>
-                        <li>✓ Standard Support</li>
-                    </ul>
-                    <a href="{{ route('login') }}" class="btn-primary" style="width: 100%; display: block; text-align: center; text-decoration: none;">Get Started</a>
-                </div>
-                <div class="pricing-card featured">
-                    <h3>Platinum</h3>
-                    <div class="price">$2000<span class="price-period">/year</span></div>
-                    <ul class="pricing-features">
-                        <li>✓ All Gold Benefits</li>
-                        <li>✓ Personal Training</li>
-                        <li>✓ Nutrition Guidance</li>
-                        <li>✓ Priority Booking</li>
-                    </ul>
-                    <a href="{{ route('login') }}" class="btn-primary" style="width: 100%; display: block; text-align: center; text-decoration: none;">Get Started</a>
-                </div>
-                <div class="pricing-card">
-                    <h3>Premium</h3>
-                    <div class="price">$5000<span class="price-period">/year</span></div>
-                    <ul class="pricing-features">
-                        <li>✓ All Platinum Benefits</li>
-                        <li>✓ Unlimited Classes</li>
-                        <li>✓ VIP Support</li>
-                        <li>✓ Exclusive Offers</li>
-                    </ul>
-                    <a href="{{ route('login') }}" class="btn-primary" style="width: 100%; display: block; text-align: center; text-decoration: none;">Get Started</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trainers Section -->
-    <section style="background: var(--light);">
-        <div class="section-container">
-            <div class="section-header">
-                <span class="breadcrumb">Home / Trainers</span>
-                <h2>Our Trainers</h2>
-            </div>
-            <h3 style="text-align: center; margin-bottom: 3rem; color: #666;">Meet Our Expert Trainers</h3>
-            <div class="trainers-grid">
-                @forelse($trainers as $trainer)
-                    <div class="trainer-card">
-                        <div class="trainer-image">👨‍🏫</div>
-                        <h3>{{ $trainer->name }}</h3>
-                        <p>{{ $trainer->specialization ?? 'Fitness Trainer' }}</p>
-                        <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
-                            @if($trainer->email)
-                                <a href="mailto:{{ $trainer->email }}" style="color: var(--primary);">✉️</a>
-                            @endif
-                            @if($trainer->phone)
-                                <a href="tel:{{ $trainer->phone }}" style="color: var(--primary);">📞</a>
-                            @endif
-                        </div>
-                    </div>
-                @empty
-                    <div class="trainer-card">
-                        <div class="trainer-image">👨‍🏫</div>
-                        <h3>Expert Trainers</h3>
-                        <p>Coming Soon</p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="section-container">
-            <div class="section-header" style="color: white; margin-bottom: 3rem;">
-                <span class="breadcrumb" style="color: var(--primary);">Home / Contact</span>
-                <h2 style="color: white;">Contact Us</h2>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Get In Touch</h3>
-                    @if($primaryGym)
-                        <div class="contact-item">
-                            <strong>📧 Email</strong>
-                            <p>{{ $primaryGym->email ?? 'info@multigym.com' }}</p>
-                        </div>
-                        <div class="contact-item">
-                            <strong>📞 Phone</strong>
-                            <p>{{ $primaryGym->phone ?? '+1 (555) 123-4567' }}</p>
-                        </div>
-                        <div class="contact-item">
-                            <strong>📍 Address</strong>
-                            <p>{{ $primaryGym->address ?? 'Coming Soon' }}</p>
-                        </div>
-                    @else
-                        <div class="contact-item">
-                            <strong>📧 Email</strong>
-                            <p>info@multigym.com</p>
-                        </div>
-                        <div class="contact-item">
-                            <strong>📞 Phone</strong>
-                            <p>+1 (555) 123-4567</p>
-                        </div>
-                        <div class="contact-item">
-                            <strong>📍 Address</strong>
-                            <p>123 Fitness Drive<br>New York, NY 10001</p>
-                        </div>
-                    @endif
-                    <div class="contact-item">
-                        <strong>⏰ Open Hours</strong>
-                        <p>Mon - Fri: 6:00 AM - 10:00 PM<br>Sat - Sun: 8:00 AM - 8:00 PM</p>
-                    </div>
-                </div>
-                <form>
-                    <div class="form-group">
-                        <label>Your Name</label>
-                        <input type="text" placeholder="John Doe" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Your Email</label>
-                        <input type="email" placeholder="john@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="tel" placeholder="(555) 123-4567">
-                    </div>
-                    <div class="form-group">
-                        <label>Your Message</label>
-                        <textarea placeholder="Your message here..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>MultiGym</h4>
-                <p>Transform your fitness journey with us. Premium gym facilities and expert training at one place.</p>
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <a href="#home" class="brand" style="margin-bottom:0.85rem; display:inline-flex;">
+                        <div class="brand-mark">M</div>
+                        <div class="brand-text">
+                            <strong>MultiGym SaaS</strong>
+                            <span>Commercial gym platform</span>
+                        </div>
+                    </a>
+                    <p class="muted">A SaaS-first platform for gym onboarding, operations, subscriptions, analytics and white-label scale.</p>
+                </div>
+                <div>
+                    <h3 style="margin-top:0;">Platform</h3>
+                    <div class="footer-links">
+                        <a href="{{ route('platform.register') }}">Start Free Trial</a>
+                        <a href="{{ route('platform.demo') }}">Book Live Demo</a>
+                        <a href="#pricing">View Pricing</a>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-top:0;">Access</h3>
+                    <div class="footer-links">
+                        <a href="{{ route('platform.login') }}">Platform Login</a>
+                        <a href="{{ route('platform.demo-login') }}">Demo Login</a>
+                        <a href="{{ route('platform.dashboard') }}">Owner Dashboard</a>
+                    </div>
+                </div>
             </div>
-            <div class="footer-section">
-                <h4>Quick Links</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#programs">Programs</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Programs</h4>
-                <ul class="footer-links">
-                    <li><a href="#">Strength Training</a></li>
-                    <li><a href="#">Weight Loss</a></li>
-                    <li><a href="#">Cardio Fitness</a></li>
-                    <li><a href="#">Martial Arts</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h4>Support</h4>
-                <ul class="footer-links">
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Contact Support</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 MultiGym - All Rights Reserved</p>
+            <div class="footer-bottom">© {{ date('Y') }} MultiGym. All rights reserved.</div>
         </div>
     </footer>
-
+</div>
 </body>
 </html>

@@ -8,47 +8,35 @@ use Illuminate\Http\Request;
 
 class AttendanceController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\Attendance::class, 'attendance');
+    }
     public function index()
     {
-        $user = auth()->user();
-
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $attendances = Attendance::with('member')->latest()->get();
-        } else {
-            // Get attendances only for members in the current user's gym
-            $attendances = Attendance::whereHas('member', function ($query) use ($user) {
-                $query->where('gym_id', $user->gym_id);
-            })->with('member')->latest()->get();
-        }
+        $attendances = Attendance::with('member')->latest()->get();
 
         return view('attendances.index', compact('attendances'));
     }
 
     public function create()
     {
-        $user = auth()->user();
+        $this->authorize('mark', \App\Models\Member::class);
 
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $members = Member::all();
-        } else {
-            // Only show members from the current user's gym
-            $members = Member::where('gym_id', $user->gym_id)->get();
-        }
+        $members = Member::all();
 
         return view('attendances.create', compact('members'));
     }
 
     public function store(Request $request)
     {
-        $user = auth()->user();
+
         $member = Member::findOrFail($request->member_id);
 
-        // Check if user has access to this member
-        if (!in_array($user->role, ['admin', 'super_admin']) && $member->gym_id !== $user->gym_id) {
-            return redirect()->route('attendances.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('mark', $member);
 
         Attendance::create([
+            'gym_id' => $member->gym_id,
             'member_id' => $request->member_id,
             'date' => $request->date,
             'check_in' => $request->check_in,
@@ -58,46 +46,30 @@ class AttendanceController extends Controller
         return redirect()->route('attendances.index');
     }
 
-    public function show(string $id)
+    public function show(Attendance $attendance)
     {
-        //
+        $this->authorize('view', $attendance);
+
+        return view('attendances.show', compact('attendance'));
     }
 
-    public function edit(string $id)
+    public function edit(Attendance $attendance)
     {
-        $user = auth()->user();
-        $attendance = Attendance::findOrFail($id);
-        $member = $attendance->member;
+        $this->authorize('view', $attendance);
 
-        // Check if user has access to this attendance
-        if (!in_array($user->role, ['admin', 'super_admin']) && $member->gym_id !== $user->gym_id) {
-            return redirect()->route('attendances.index')->with('error', 'Unauthorized access');
-        }
+        $members = Member::all();
 
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $members = Member::all();
-        } else {
-            $members = Member::where('gym_id', $user->gym_id)->get();
-        }
-
-        return view(
-            'attendances.edit',
-            compact('attendance','members')
-        );
+        return view('attendances.edit', compact('attendance','members'));
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, Attendance $attendance)
     {
-        $user = auth()->user();
-        $attendance = Attendance::findOrFail($id);
         $member = Member::findOrFail($request->member_id);
 
-        // Check if user has access to this attendance and member
-        if (!in_array($user->role, ['admin', 'super_admin']) && $member->gym_id !== $user->gym_id) {
-            return redirect()->route('attendances.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('update', $attendance);
 
         $attendance->update([
+            'gym_id' => $member->gym_id,
             'member_id' => $request->member_id,
             'date' => $request->date,
             'check_in' => $request->check_in,
@@ -107,16 +79,9 @@ class AttendanceController extends Controller
         return redirect()->route('attendances.index');
     }
 
-    public function destroy(string $id)
+    public function destroy(Attendance $attendance)
     {
-        $user = auth()->user();
-        $attendance = Attendance::findOrFail($id);
-        $member = $attendance->member;
-
-        // Check if user has access to this attendance
-        if (!in_array($user->role, ['admin', 'super_admin']) && $member->gym_id !== $user->gym_id) {
-            return redirect()->route('attendances.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('delete', $attendance);
 
         $attendance->delete();
 

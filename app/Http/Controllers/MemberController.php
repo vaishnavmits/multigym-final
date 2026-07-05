@@ -12,6 +12,10 @@ use Carbon\Carbon;
 
 class MemberController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\Member::class, 'member');
+    }
     /*
     |-----------------------------------------
     | LIST MEMBERS
@@ -19,15 +23,7 @@ class MemberController extends Controller
     */
     public function index()
     {
-        $user = auth()->user();
-
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $members = Member::with(['gym', 'membership'])->get();
-        } else {
-            $members = Member::with(['gym', 'membership'])
-                ->where('gym_id', $user->gym_id)
-                ->get();
-        }
+        $members = Member::with(['gym', 'membership'])->get();
 
         return view('members.index', compact('members'));
     }
@@ -39,12 +35,7 @@ class MemberController extends Controller
     */
     public function create()
     {
-        $user = auth()->user();
-
-        // Only admins and owners can create members, not trainers
-        if ($user->role === 'trainer') {
-            return redirect()->route('members.index')->with('error', 'Trainers cannot create members');
-        }
+        $this->authorize('create', \App\Models\Member::class);
 
         $gyms = Gym::all();
         $memberships = Membership::all();
@@ -68,11 +59,11 @@ class MemberController extends Controller
             'join_date' => 'nullable|date',
         ]);
 
+        $this->authorize('create', \App\Models\Member::class);
+
         $user = auth()->user();
 
-        $gymId = ($user->role === 'admin')
-            ? $request->gym_id
-            : $user->gym_id;
+        $gymId = $user->isPlatformAdmin() ? $request->gym_id : $user->gym_id;
 
         if (!$gymId) {
             return back()->with('error', 'Gym not assigned.');
@@ -137,6 +128,8 @@ class MemberController extends Controller
     {
         $member = Member::with(['gym', 'membership'])->findOrFail($id);
 
+        $this->authorize('view', $member);
+
         return view('members.show', compact('member'));
     }
 
@@ -147,14 +140,10 @@ class MemberController extends Controller
     */
     public function edit($id)
     {
-        $user = auth()->user();
-
-        // Only admins and owners can edit members, not trainers
-        if ($user->role === 'trainer') {
-            return redirect()->route('members.index')->with('error', 'Trainers cannot edit members');
-        }
-
         $member = Member::findOrFail($id);
+
+        $this->authorize('update', $member);
+
         $gyms = Gym::all();
         $memberships = Membership::all();
 
@@ -168,13 +157,9 @@ class MemberController extends Controller
     */
     public function update(Request $request, $id)
     {
-        $user = auth()->user();
         $member = Member::findOrFail($id);
 
-        // Only admins and owners can update members, not trainers
-        if ($user->role === 'trainer') {
-            return redirect()->route('members.index')->with('error', 'Trainers cannot update members');
-        }
+        $this->authorize('update', $member);
 
         $request->validate([
             'name' => 'required',
@@ -185,7 +170,7 @@ class MemberController extends Controller
             'expiry_date' => 'nullable|date',
         ]);
 
-        $gymId = ($user->role === 'admin')
+        $gymId = auth()->user()->isPlatformAdmin()
             ? ($request->gym_id ?: $member->gym_id)
             : $member->gym_id;
 
@@ -234,14 +219,9 @@ class MemberController extends Controller
     */
     public function destroy($id)
     {
-        $user = auth()->user();
-
-        // Only admins and owners can delete members, not trainers
-        if ($user->role === 'trainer') {
-            return redirect()->route('members.index')->with('error', 'Trainers cannot delete members');
-        }
-
         $member = Member::findOrFail($id);
+
+        $this->authorize('delete', $member);
 
         if ($member->user_id) {
             User::find($member->user_id)?->delete();

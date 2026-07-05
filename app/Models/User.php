@@ -36,4 +36,35 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Gym::class);
     }
+
+    public function hasRole(string $role): bool
+    {
+        return isset($this->role) && strtolower($this->role) === strtolower($role);
+    }
+
+    public function isPlatformAdmin(): bool
+    {
+        if (!isset($this->role)) {
+            return false;
+        }
+
+        return in_array(strtolower($this->role), ['platform', 'super_admin'], true);
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        if ($this->isPlatformAdmin()) {
+            return true;
+        }
+
+        $role = $this->role ?? '';
+        $rolesConfig = config('permissions.roles', []);
+
+        // normalize
+        $roleKey = strtolower($role);
+
+        $perms = $rolesConfig[$roleKey] ?? [];
+
+        return in_array($permission, $perms, true);
+    }
 }

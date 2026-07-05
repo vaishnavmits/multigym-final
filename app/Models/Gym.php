@@ -10,6 +10,7 @@ class Gym extends Model
     use HasFactory;
 
     protected $fillable = [
+        'uuid',
         'name',
         'email',
         'phone',
@@ -20,6 +21,41 @@ class Gym extends Model
     public function users()
     {
         return $this->hasMany(User::class);
+    }
+
+    public function branches()
+    {
+        return $this->hasMany(Branch::class);
+    }
+
+    public function gymSetting()
+    {
+        return $this->hasOne(GymSetting::class);
+    }
+
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class);
+    }
+
+    public function subscriptions()
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function tenantFeatures()
+    {
+        return $this->hasMany(TenantFeature::class);
+    }
+
+    public function featureUsages()
+    {
+        return $this->hasMany(FeatureUsage::class);
     }
 
     public function members()
@@ -35,5 +71,20 @@ class Gym extends Model
     public function memberships()
     {
         return $this->hasMany(Membership::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
+    }
+
+    public function workoutPlans()
+    {
+        return $this->hasMany(WorkoutPlan::class);
     }
 }

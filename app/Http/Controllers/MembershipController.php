@@ -8,6 +8,10 @@ use Illuminate\Http\Request;
 
 class MembershipController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\Membership::class, 'membership');
+    }
     /*
     |---------------------------------
     | LIST MEMBERSHIPS
@@ -27,6 +31,8 @@ class MembershipController extends Controller
     */
     public function create()
     {
+        $this->authorize('create', \App\Models\Membership::class);
+
         $gyms = Gym::all();
 
         return view('memberships.create', compact('gyms'));
@@ -48,6 +54,8 @@ class MembershipController extends Controller
             'status' => 'required|boolean',
         ]);
 
+        $this->authorize('create', \App\Models\Membership::class);
+
         Membership::create([
             'gym_id' => $request->gym_id,
             'name' => $request->name,
@@ -67,9 +75,10 @@ class MembershipController extends Controller
     | EDIT FORM
     |---------------------------------
     */
-    public function edit(string $id)
+    public function edit(Membership $membership)
     {
-        $membership = Membership::findOrFail($id);
+        $this->authorize('update', $membership);
+
         $gyms = Gym::all();
 
         return view('memberships.edit', compact('membership', 'gyms'));
@@ -80,9 +89,9 @@ class MembershipController extends Controller
     | UPDATE MEMBERSHIP
     |---------------------------------
     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Membership $membership)
     {
-        $membership = Membership::findOrFail($id);
+        $this->authorize('update', $membership);
 
         $request->validate([
             'gym_id' => 'required|exists:gyms,id',
@@ -112,9 +121,11 @@ class MembershipController extends Controller
     | DELETE MEMBERSHIP
     |---------------------------------
     */
-    public function destroy(string $id)
+    public function destroy(Membership $membership)
     {
-        Membership::findOrFail($id)->delete();
+        $this->authorize('delete', $membership);
+
+        $membership->delete();
 
         return redirect()
             ->route('memberships.index')

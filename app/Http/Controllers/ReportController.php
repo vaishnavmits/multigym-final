@@ -12,33 +12,28 @@ class ReportController extends Controller
     public function index()
     {
         $user = auth()->user();
-        $gymId = $user->role === 'owner' ? $user->gym_id : null;
+
+        $this->authorize('reports.view');
+
+        $baseQuery = fn($model) => $user->isPlatformAdmin() ? $model : $model->where('gym_id', $user->gym_id);
 
         // Members
-        $totalMembers = Member::when($gymId, fn($query) => $query->where('gym_id', $gymId))->count();
+        $totalMembers = $baseQuery(Member::query())->count();
 
-        $activeMembers = Member::when($gymId, fn($query) => $query->where('gym_id', $gymId))
-            ->where('status', 1)
-            ->count();
+        $activeMembers = $baseQuery(Member::query())->where('status', 1)->count();
 
-        $inactiveMembers = Member::when($gymId, fn($query) => $query->where('gym_id', $gymId))
-            ->where('status', 0)
-            ->count();
+        $inactiveMembers = $baseQuery(Member::query())->where('status', 0)->count();
 
         // Trainers
-        $totalTrainers = Trainer::when($gymId, fn($query) => $query->where('gym_id', $gymId))->count();
+        $totalTrainers = $baseQuery(Trainer::query())->count();
 
-        // Attendance
-        $todayAttendance = Attendance::when($gymId, fn($query) => $query->whereHas('member', fn($sub) => $sub->where('gym_id', $gymId)))->count();
+        // Attendance (today)
+        $todayAttendance = $baseQuery(Attendance::query())->whereDate('created_at', now()->toDateString())->count();
 
         // Revenue
-        $totalRevenue = Payment::when($gymId, fn($query) => $query->where('gym_id', $gymId))
-            ->where('status', 1)
-            ->sum('amount');
+        $totalRevenue = $baseQuery(Payment::query())->where('status', 1)->sum('amount');
 
-        $pendingRevenue = Payment::when($gymId, fn($query) => $query->where('gym_id', $gymId))
-            ->where('status', 0)
-            ->sum('amount');
+        $pendingRevenue = $baseQuery(Payment::query())->where('status', 0)->sum('amount');
 
         return view(
             'reports.index',

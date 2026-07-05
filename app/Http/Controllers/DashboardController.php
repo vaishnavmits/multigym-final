@@ -19,47 +19,74 @@ class DashboardController extends Controller
         $user = auth()->user();
         $role = $user->role;
 
+        // Return empty dashboard for users without gym context
+        if (!$user->isPlatformAdmin() && !$user->gym_id) {
+            return view('dashboard', [
+                'user' => $user,
+                'role' => $role,
+                'totalOwners' => 0,
+                'totalGyms' => 0,
+                'totalMembers' => 0,
+                'totalTrainers' => 0,
+                'totalMemberships' => 0,
+                'todayAttendance' => 0,
+                'totalRevenue' => 0,
+                'todayRevenue' => 0,
+                'monthlyRevenue' => 0,
+                'yearlyRevenue' => 0,
+                'pendingRevenue' => 0,
+                'totalWorkoutPlans' => 0,
+                'expiringMembers' => [],
+                'memberProfile' => null,
+                'charts' => [],
+            ]);
+        }
+
+        // Only apply gym_id filter if user has a gym_id
+        $baseQuery = fn($model) => $user->isPlatformAdmin() ? $model : $model->where('gym_id', $user->gym_id);
+
         /*
         |-----------------------------
         | BASIC COUNTS
         |-----------------------------
         */
-        $totalGyms = Gym::count();
+        // Gyms table doesn't have gym_id column, handle separately
+        $totalGyms = $user->isPlatformAdmin() ? Gym::count() : 1;
         $totalOwners = User::where('role', 'owner')->count();
-        $totalMembers = Member::count();
-        $totalTrainers = Trainer::count();
-        $totalMemberships = Membership::count();
-        $todayAttendance = Attendance::whereDate('date', today())->count();
-        $totalWorkoutPlans = WorkoutPlan::count();
+        $totalMembers = $baseQuery(Member::query())->count();
+        $totalTrainers = $baseQuery(Trainer::query())->count();
+        $totalMemberships = $baseQuery(Membership::query())->count();
+        $todayAttendance = $baseQuery(Attendance::query())->whereDate('date', today())->count();
+        $totalWorkoutPlans = $baseQuery(WorkoutPlan::query())->count();
 
         /*
         |-----------------------------
         | REVENUE ANALYTICS
         |-----------------------------
         */
-        $totalRevenue = Payment::where('status', 1)->sum('amount');
+        $totalRevenue = $baseQuery(Payment::query())->where('status', 1)->sum('amount');
 
-        $todayRevenue = Payment::where('status', 1)
+        $todayRevenue = $baseQuery(Payment::query())->where('status', 1)
             ->whereDate('payment_date', today())
             ->sum('amount');
 
-        $monthlyRevenue = Payment::where('status', 1)
+        $monthlyRevenue = $baseQuery(Payment::query())->where('status', 1)
             ->whereMonth('payment_date', now()->month)
             ->whereYear('payment_date', now()->year)
             ->sum('amount');
 
-        $yearlyRevenue = Payment::where('status', 1)
+        $yearlyRevenue = $baseQuery(Payment::query())->where('status', 1)
             ->whereYear('payment_date', now()->year)
             ->sum('amount');
 
-        $pendingRevenue = Payment::where('status', 0)->sum('amount');
+        $pendingRevenue = $baseQuery(Payment::query())->where('status', 0)->sum('amount');
 
         /*
         |-----------------------------
         | EXPIRING MEMBERS (NEXT 7 DAYS)
         |-----------------------------
         */
-        $expiringMembers = Member::whereDate('expiry_date', '>=', now())
+        $expiringMembers = $baseQuery(Member::query())->whereDate('expiry_date', '>=', now())
             ->whereDate('expiry_date', '<=', now()->addDays(7))
             ->get()
             ->map(function ($member) {

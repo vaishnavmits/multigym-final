@@ -48,7 +48,7 @@ class RegisteredUserController extends Controller
         Auth::login($user);
 
         if ($user->role === 'member') {
-            return redirect()->route('member.dashboard');
+            return redirect()->route('dashboard');
         }
 
         if ($user->role === 'trainer') {

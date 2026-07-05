@@ -11,30 +11,22 @@ use Carbon\Carbon;
 
 class PaymentController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\Payment::class, 'payment');
+    }
     public function index()
     {
-        $user = auth()->user();
-
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $payments = Payment::with('member')->latest()->get();
-        } else {
-            // Only show payments for members in the current user's gym
-            $payments = Payment::where('gym_id', $user->gym_id)->with('member')->latest()->get();
-        }
+        $payments = Payment::with('member')->latest()->get();
 
         return view('payments.index', compact('payments'));
     }
 
     public function create()
     {
-        $user = auth()->user();
+        $this->authorize('create', \App\Models\Payment::class);
 
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $members = Member::with('membership')->get();
-        } else {
-            // Only show members from the current user's gym
-            $members = Member::with('membership')->where('gym_id', $user->gym_id)->get();
-        }
+        $members = Member::with('membership')->get();
 
         return view('payments.create', compact('members'));
     }
@@ -53,6 +45,8 @@ class PaymentController extends Controller
             'payment_method' => 'required',
             'status' => 'required|in:0,1',
         ]);
+
+        $this->authorize('create', \App\Models\Payment::class);
 
         $member = Member::with('membership')->findOrFail($request->member_id);
 
@@ -102,13 +96,9 @@ class PaymentController extends Controller
     */
     public function show($id)
     {
-        $user = auth()->user();
         $payment = Payment::with('member')->findOrFail($id);
 
-        // Check if user has access to this payment
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('view', $payment);
 
         return view('payments.show', compact('payment'));
     }
@@ -120,13 +110,9 @@ class PaymentController extends Controller
     */
     public function downloadPdf($id)
     {
-        $user = auth()->user();
         $payment = Payment::with('member')->findOrFail($id);
 
-        // Check if user has access to this payment
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('view', $payment);
 
         $pdf = Pdf::loadView('payments.receipt_pdf', compact('payment'));
 
@@ -140,13 +126,9 @@ class PaymentController extends Controller
     */
     public function whatsapp($id)
     {
-        $user = auth()->user();
         $payment = Payment::with('member')->findOrFail($id);
 
-        // Check if user has access to this payment
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('view', $payment);
 
         $phone = $payment->member->phone;
 
@@ -167,37 +149,23 @@ class PaymentController extends Controller
 
     public function edit($id)
     {
-        $user = auth()->user();
         $payment = Payment::findOrFail($id);
 
-        // Check if user has access to this payment
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('view', $payment);
 
-        if (in_array($user->role, ['admin', 'super_admin'])) {
-            $members = Member::with('membership')->get();
-        } else {
-            $members = Member::with('membership')->where('gym_id', $user->gym_id)->get();
-        }
+        $members = Member::with('membership')->get();
 
         return view('payments.edit', compact('payment', 'members'));
     }
 
     public function update(Request $request, $id)
     {
-        $user = auth()->user();
+
         $payment = Payment::findOrFail($id);
+
+        $this->authorize('update', $payment);
+
         $member = Member::findOrFail($request->member_id);
-
-        // Check if user has access to this payment and member
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
-
-        if (!in_array($user->role, ['admin', 'super_admin']) && $member->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
 
         $payment->update([
             'gym_id' => $member->gym_id,
@@ -214,13 +182,9 @@ class PaymentController extends Controller
 
     public function destroy($id)
     {
-        $user = auth()->user();
         $payment = Payment::findOrFail($id);
 
-        // Check if user has access to this payment
-        if (!in_array($user->role, ['admin', 'super_admin']) && $payment->gym_id !== $user->gym_id) {
-            return redirect()->route('payments.index')->with('error', 'Unauthorized access');
-        }
+        $this->authorize('delete', $payment);
 
         $payment->delete();
 

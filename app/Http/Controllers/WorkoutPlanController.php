@@ -9,35 +9,32 @@ use Illuminate\Http\Request;
 
 class WorkoutPlanController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(\App\Models\WorkoutPlan::class, 'workout_plan');
+    }
     public function index()
     {
+        $this->authorize('viewAny', \App\Models\WorkoutPlan::class);
+
         $user = auth()->user();
 
         try {
-            if (in_array($user->role, ['admin', 'super_admin'])) {
-                // Admins can see all workout plans
+            if ($user->isPlatformAdmin()) {
                 $workoutPlans = WorkoutPlan::with(['member', 'trainer'])->latest()->get();
-            } elseif ($user->role === 'member') {
-                // Members can only see their own workout plans
+            } elseif ($user->hasPermission(\App\Enums\Permission::WORKOUTS_VIEW->value) && $user->role === 'member') {
                 $member = Member::where('user_id', $user->id)->first();
-                
+
                 if (!$member) {
                     return redirect()->route('dashboard')->with('error', 'Member profile not found');
                 }
-                
+
                 $workoutPlans = WorkoutPlan::with(['member', 'trainer'])
                     ->where('member_id', $member->id)
                     ->latest()
                     ->get();
             } else {
-                // Trainers and owners see only their gym's workout plans
-                if (!$user->gym_id) {
-                    return redirect()->route('dashboard')->with('error', 'Gym information not found');
-                }
-
-                $workoutPlans = WorkoutPlan::whereHas('member', function ($query) use ($user) {
-                    $query->where('gym_id', $user->gym_id);
-                })->with(['member', 'trainer'])->latest()->get();
+                $workoutPlans = WorkoutPlan::with(['member', 'trainer'])->latest()->get();
             }
 
             return view('workout-plans.index', compact('workoutPlans'));
@@ -48,23 +45,11 @@ class WorkoutPlanController extends Controller
 
     public function create()
     {
-        $user = auth()->user();
-
-        if ($user->role === 'member') {
-            return redirect()->route('workout-plans.index')->with('error', 'Members cannot create workout plans');
-        }
+        $this->authorize('create', \App\Models\WorkoutPlan::class);
 
         try {
-            if (in_array($user->role, ['admin', 'super_admin'])) {
-                $members = Member::all();
-                $trainers = Trainer::all();
-            } else {
-                if (!$user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'Gym information not found');
-                }
-                $members = Member::where('gym_id', $user->gym_id)->get();
-                $trainers = Trainer::where('gym_id', $user->gym_id)->get();
-            }
+            $members = Member::all();
+            $trainers = Trainer::all();
 
             return view('workout-plans.create', compact('members', 'trainers'));
         } catch (\Exception $e) {
@@ -74,24 +59,14 @@ class WorkoutPlanController extends Controller
 
     public function store(Request $request)
     {
-        $user = auth()->user();
-
-        if ($user->role === 'member') {
-            return redirect()->route('workout-plans.index')->with('error', 'Members cannot create workout plans');
-        }
+        $this->authorize('create', \App\Models\WorkoutPlan::class);
 
         try {
             $trainer = Trainer::findOrFail($request->trainer_id);
             $member = Member::findOrFail($request->member_id);
 
-            // Validation for non-admins
-            if (!in_array($user->role, ['admin', 'super_admin'])) {
-                if (!$user->gym_id || $trainer->gym_id !== $user->gym_id || $member->gym_id !== $user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You can only create plans for your gym');
-                }
-            }
-
             WorkoutPlan::create([
+                'gym_id' => $member->gym_id,
                 'member_id' => $request->member_id,
                 'trainer_id' => $request->trainer_id,
                 'title' => $request->title,
@@ -108,21 +83,10 @@ class WorkoutPlanController extends Controller
 
     public function show(string $id)
     {
-        $user = auth()->user();
-
         try {
             $workoutPlan = WorkoutPlan::with(['member', 'trainer'])->findOrFail($id);
 
-            if ($user->role === 'member') {
-                $member = Member::where('user_id', $user->id)->first();
-                if (!$member || $workoutPlan->member_id !== $member->id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You cannot view this workout plan');
-                }
-            } elseif (!in_array($user->role, ['admin', 'super_admin'])) {
-                if (!$user->gym_id || !$workoutPlan->member || $workoutPlan->member->gym_id !== $user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You cannot view this workout plan');
-                }
-            }
+            $this->authorize('view', $workoutPlan);
 
             return view('workout-plans.show', compact('workoutPlan'));
         } catch (\Exception $e) {
@@ -130,30 +94,15 @@ class WorkoutPlanController extends Controller
         }
     }
 
-    public function edit(string $id)
+    public function edit($id)
     {
-        $user = auth()->user();
-
-        if ($user->role === 'member') {
-            return redirect()->route('workout-plans.index')->with('error', 'Members cannot edit workout plans');
-        }
-
         try {
             $workoutPlan = WorkoutPlan::findOrFail($id);
 
-            if (!in_array($user->role, ['admin', 'super_admin'])) {
-                if (!$user->gym_id || !$workoutPlan->member || $workoutPlan->member->gym_id !== $user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You cannot edit this workout plan');
-                }
-            }
+            $this->authorize('update', $workoutPlan);
 
-            if (in_array($user->role, ['admin', 'super_admin'])) {
-                $members = Member::all();
-                $trainers = Trainer::all();
-            } else {
-                $members = Member::where('gym_id', $user->gym_id)->get();
-                $trainers = Trainer::where('gym_id', $user->gym_id)->get();
-            }
+            $members = Member::all();
+            $trainers = Trainer::all();
 
             return view('workout-plans.edit', compact('workoutPlan', 'members', 'trainers'));
         } catch (\Exception $e) {
@@ -161,26 +110,18 @@ class WorkoutPlanController extends Controller
         }
     }
 
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        $user = auth()->user();
-
-        if ($user->role === 'member') {
-            return redirect()->route('workout-plans.index')->with('error', 'Members cannot edit workout plans');
-        }
-
         try {
             $workoutPlan = WorkoutPlan::findOrFail($id);
+
+            $this->authorize('update', $workoutPlan);
+
             $trainer = Trainer::findOrFail($request->trainer_id);
             $member = Member::findOrFail($request->member_id);
 
-            if (!in_array($user->role, ['admin', 'super_admin'])) {
-                if (!$user->gym_id || $trainer->gym_id !== $user->gym_id || $member->gym_id !== $user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You can only update plans in your gym');
-                }
-            }
-
             $workoutPlan->update([
+                'gym_id' => $member->gym_id,
                 'member_id' => $request->member_id,
                 'trainer_id' => $request->trainer_id,
                 'title' => $request->title,
@@ -197,20 +138,10 @@ class WorkoutPlanController extends Controller
 
     public function destroy(string $id)
     {
-        $user = auth()->user();
-
-        if ($user->role === 'member') {
-            return redirect()->route('workout-plans.index')->with('error', 'Members cannot delete workout plans');
-        }
-
         try {
             $workoutPlan = WorkoutPlan::findOrFail($id);
 
-            if (!in_array($user->role, ['admin', 'super_admin'])) {
-                if (!$user->gym_id || !$workoutPlan->member || $workoutPlan->member->gym_id !== $user->gym_id) {
-                    return redirect()->route('workout-plans.index')->with('error', 'You cannot delete this workout plan');
-                }
-            }
+            $this->authorize('delete', $workoutPlan);
 
             $workoutPlan->delete();
             return redirect()->route('workout-plans.index')->with('success', 'Workout Plan Deleted Successfully');

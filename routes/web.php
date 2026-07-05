@@ -116,7 +116,7 @@ Route::middleware(['auth','role:trainer'])->group(function () {
 
     Route::get('/trainer/dashboard', function () {
 
-        $membersCount = Member::where('gym_id', auth()->user()->gym_id)->count();
+        $membersCount = Member::count();
 
         return view('trainer.dashboard', compact('membersCount'));
 

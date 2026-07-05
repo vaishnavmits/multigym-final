@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\SaaS\Tenant\Traits\HasTenant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Trainer extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTenant;
 
     protected $fillable = [
 
@@ -29,5 +30,10 @@ class Trainer extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function workoutPlans()
+    {
+        return $this->hasMany(WorkoutPlan::class, 'trainer_id');
     }
 }
