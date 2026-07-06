@@ -19,7 +19,7 @@ it('uses seeded demo accounts for demo login without creating users or gyms', fu
     $userCountBefore = User::count();
     $gymCountBefore = Gym::count();
 
-    $response = $this->get('/platform/demo-login/owner');
+    $response = $this->get('/demo-login/owner');
 
     $response->assertRedirect(route('owner.dashboard'));
     $this->assertAuthenticatedAs(User::where('email', 'demo-owner@example.com')->firstOrFail());

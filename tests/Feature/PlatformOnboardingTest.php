@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 it('redirects new registrations to subscription selection and creates an initial subscription', function () {
-    $response = $this->post('/platform/register-gym', [
+    $response = $this->post('/register-gym', [
         'gym_name' => 'Northstar Fitness',
         'owner_name' => 'Ava Carter',
         'email' => 'ava@example.com',
@@ -44,7 +44,7 @@ it('rejects duplicate onboarding emails with a clear validation message', functi
         'role' => 'owner',
     ]);
 
-    $response = $this->post('/platform/register', [
+    $response = $this->post('/register', [
         'gym_name' => 'BodyFit',
         'owner_name' => 'BodyFit Owner',
         'email' => 'bodyfit@gmail.com',
@@ -89,7 +89,7 @@ it('rolls back the entire onboarding transaction when a later step fails', funct
             'country' => 'USA',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ], Request::create('/platform/register', 'POST'));
+        ], Request::create('/register', 'POST'));
     } catch (\RuntimeException $exception) {
         $thrown = $exception;
     }
@@ -118,7 +118,7 @@ it('persists the selected subscription plan for the authenticated owner', functi
 
     Auth::login($owner);
 
-    $response = $this->post('/platform/choose-subscription', [
+    $response = $this->post('/choose-subscription', [
         'plan' => 'professional',
     ]);
 
