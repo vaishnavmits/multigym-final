@@ -23,9 +23,7 @@ use App\Http\Controllers\LandingPageController;
 | PUBLIC
 |--------------------------------------------------------------------------
 */
-// Serve the platform landing at the site root. Use the Platform landing controller
-// so the public pages previously under `/platform` are available at top-level.
-Route::get('/', [\App\Http\Controllers\Platform\LandingPageController::class, 'home']);
+Route::get('/', [LandingPageController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
