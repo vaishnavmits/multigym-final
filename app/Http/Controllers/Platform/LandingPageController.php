@@ -23,7 +23,7 @@ class LandingPageController extends Controller
 
     public function demo()
     {
-        return view('platform.landing.demo');
+        return redirect()->route('platform.demo-login');
     }
 
     public function about()

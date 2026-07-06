@@ -16,7 +16,7 @@
             </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a href="{{ route('platform.register') }}" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-8 py-4 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110">Start Free Trial</a>
-                <a href="{{ route('platform.demo') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white transition hover:border-cyan-400/50 hover:text-cyan-200">Watch Demo</a>
+                <a href="{{ route('platform.demo-login') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white transition hover:border-cyan-400/50 hover:text-cyan-200">Demo Login</a>
             </div>
             <div class="grid gap-4 sm:grid-cols-3">
                 <div class="metric-card rounded-3xl p-5 shadow-xl shadow-slate-950/30">

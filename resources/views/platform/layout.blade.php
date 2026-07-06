@@ -8,6 +8,36 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    @php
+        $currentUser = auth()->user();
+        $isDemoMode = session('demo_mode') || in_array(optional($currentUser)->email, ['demo-owner@example.com', 'demo-trainer@example.com', 'demo-member@example.com'], true);
+    @endphp
+
+    @if($isDemoMode)
+        <div class="fixed inset-x-0 top-0 z-[80] border-b border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-center text-sm font-medium text-cyan-50 backdrop-blur-xl sm:px-6">
+            <div class="font-semibold">Demo Mode</div>
+            <div>You are viewing sample data.</div>
+            <div>Changes are disabled.</div>
+        </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const patterns = ['add', 'create', 'edit', 'delete', 'import', 'export', 'upload', 'settings save', 'subscription changes', 'subscription'];
+                const shouldHide = (value) => {
+                    const text = (value || '').toLowerCase();
+                    return patterns.some((pattern) => text.includes(pattern));
+                };
+
+                document.querySelectorAll('a, button, input[type="submit"], input[type="button"]').forEach((element) => {
+                    const label = [element.textContent, element.value, element.getAttribute('title'), element.getAttribute('aria-label')].join(' ');
+                    if (shouldHide(label)) {
+                        element.style.display = 'none';
+                        element.setAttribute('disabled', 'disabled');
+                    }
+                });
+            });
+        </script>
+    @endif
+
     <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.16),_transparent_20%),radial-gradient(circle_at_top_right,_rgba(14,165,233,0.16),_transparent_25%),linear-gradient(135deg,_#020617_0%,_#07111f_45%,_#030712_100%)]">
         <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-2xl">
             <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
@@ -23,14 +53,14 @@
                     <a href="{{ route('platform.home') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Home</a>
                     <a href="{{ route('platform.features') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Features</a>
                     <a href="{{ route('platform.pricing') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Pricing</a>
-                    <a href="{{ route('platform.demo') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Demo</a>
+                    <a href="{{ route('platform.demo-login') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Demo Login</a>
                     <a href="{{ route('platform.about') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">About</a>
                     <a href="{{ route('platform.contact') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">Contact</a>
                     <a href="{{ route('platform.faq') }}" class="text-sm font-medium text-slate-300 transition hover:text-white">FAQ</a>
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <a href="{{ route('platform.login') }}" class="hidden rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-white sm:inline-flex">Login</a>
+                    <a href="{{ route('platform.demo-login') }}" class="hidden rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-white sm:inline-flex">Demo Login</a>
                     <a href="{{ route('platform.register') }}" class="inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110">Start Free Trial</a>
                 </div>
 
@@ -44,7 +74,7 @@
                     <a href="{{ route('platform.home') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Home</a>
                     <a href="{{ route('platform.features') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Features</a>
                     <a href="{{ route('platform.pricing') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Pricing</a>
-                    <a href="{{ route('platform.demo') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Demo</a>
+                    <a href="{{ route('platform.demo-login') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Demo Login</a>
                     <a href="{{ route('platform.about') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">About</a>
                     <a href="{{ route('platform.contact') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">Contact</a>
                     <a href="{{ route('platform.faq') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-slate-900">FAQ</a>
@@ -67,7 +97,7 @@
                     <ul class="mt-4 space-y-3 text-sm text-slate-400">
                         <li><a href="{{ route('platform.features') }}" class="transition hover:text-white">Features</a></li>
                         <li><a href="{{ route('platform.pricing') }}" class="transition hover:text-white">Pricing</a></li>
-                        <li><a href="{{ route('platform.demo') }}" class="transition hover:text-white">Watch Demo</a></li>
+                        <li><a href="{{ route('platform.demo-login') }}" class="transition hover:text-white">Demo Login</a></li>
                         <li><a href="{{ route('platform.about') }}" class="transition hover:text-white">About Us</a></li>
                     </ul>
                 </div>

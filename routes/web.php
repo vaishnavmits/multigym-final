@@ -30,7 +30,7 @@ Route::get('/', [LandingPageController::class, 'index']);
 | DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'demo.mode'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 });
@@ -112,7 +112,7 @@ Route::middleware(['auth','role:admin,super_admin,owner,trainer'])->group(functi
 | TRAINER DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:trainer'])->group(function () {
+Route::middleware(['auth','role:trainer','demo.mode'])->group(function () {
 
     Route::get('/trainer/dashboard', function () {
 
@@ -128,7 +128,7 @@ Route::middleware(['auth','role:trainer'])->group(function () {
 | OWNER DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:owner'])->group(function () {
+Route::middleware(['auth','role:owner','demo.mode'])->group(function () {
 
     Route::get('/owner/dashboard', fn() => view('owner.dashboard'))
         ->name('owner.dashboard');
@@ -139,7 +139,7 @@ Route::middleware(['auth','role:owner'])->group(function () {
 | MEMBER DASHBOARD + EXPIRY CHECK
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:member', 'check.expiry'])->group(function () {
+Route::middleware(['auth', 'role:member', 'check.expiry', 'demo.mode'])->group(function () {
 
     Route::get('/member/dashboard', function () {
         return view('member.dashboard');

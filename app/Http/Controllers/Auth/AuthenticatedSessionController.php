@@ -11,6 +11,12 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
+    private const DEMO_EMAILS = [
+        'demo-owner@example.com',
+        'demo-trainer@example.com',
+        'demo-member@example.com',
+    ];
+
     /**
      * Display the login view.
      */
@@ -29,6 +35,11 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = auth()->user();
+
+        if ($user && in_array($user->email, self::DEMO_EMAILS, true)) {
+            $request->session()->put('demo_mode', true);
+            $request->session()->put('demo_mode_email', $user->email);
+        }
 
         if ($user->role == 'super_admin') {
             return redirect()->route('admin.index');

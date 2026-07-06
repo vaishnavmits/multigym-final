@@ -10,7 +10,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-3">
             <a href="{{ route('platform.register') }}" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-cyan-400/40">Create New Gym</a>
-            <a href="{{ route('platform.demo') }}" class="rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">Try Demo</a>
+            <a href="{{ route('platform.demo-login') }}" class="rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">Demo Login</a>
         </div>
     </div>
 
@@ -27,7 +27,7 @@
                 </div>
                 <div class="mt-5 grid gap-3 sm:grid-cols-2">
                     <a href="{{ route('platform.register') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">➕ Create a new gym</a>
-                    <a href="{{ route('platform.demo') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">▶️ Launch demo preview</a>
+                    <a href="{{ route('platform.demo-login') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">▶️ Demo Login</a>
                 </div>
             </div>
         </div>

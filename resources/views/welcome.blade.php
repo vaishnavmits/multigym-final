@@ -549,7 +549,7 @@
             <nav class="nav" aria-label="Primary">
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
-                <a href="#demo">Demo</a>
+                <a href="#demo">Demo Login</a>
                 <a href="#contact">Contact</a>
             </nav>
 
@@ -569,7 +569,7 @@
                     <p>Complete cloud-based Gym Management Software for gyms of every size. Launch faster, onboard clients with confidence, and run member operations from one secure SaaS platform.</p>
                     <div class="hero-actions">
                         <a href="{{ route('platform.register') }}" class="button button-primary">Start Free Trial</a>
-                        <a href="{{ route('platform.demo') }}" class="button button-secondary">Book Live Demo</a>
+                        <a href="{{ route('platform.demo-login') }}" class="button button-secondary">Demo Login</a>
                         <a href="#pricing" class="button button-ghost">View Pricing</a>
                     </div>
                     <div class="hero-meta">
@@ -737,12 +737,11 @@
             <div class="container split">
                 <div class="demo-panel">
                     <div class="badge">Demo system</div>
-                    <h2 style="margin:0.9rem 0 0;font-size:2rem;letter-spacing:-0.04em;">Book Demo, Watch Demo and Demo Login are all available from the public site.</h2>
-                    <p class="muted" style="margin-top:0.9rem;">Demo Login safely creates or reuses demo gym records and routes users into the owner dashboard without touching production data.</p>
+                    <h2 style="margin:0.9rem 0 0;font-size:2rem;letter-spacing:-0.04em;">Jump straight into the interactive live demo workspace with a single click.</h2>
+                    <p class="muted" style="margin-top:0.9rem;">Demo Login opens the role-based sample workspace for the owner, trainer and member experiences without creating any new records.</p>
                     <div class="hero-actions" style="margin-top:1.5rem;">
-                        <a href="{{ route('platform.demo') }}" class="button button-secondary">Book Demo</a>
-                        <a href="{{ route('platform.demo') }}" class="button button-ghost">Watch Demo</a>
-                        <a href="{{ route('platform.demo-login') }}" class="button button-primary">Demo Login</a>
+                        <a href="{{ route('platform.demo-login') }}" class="button button-ghost">Demo Login</a>
+                        <a href="{{ route('platform.register') }}" class="button button-primary">Start Free Trial</a>
                     </div>
                 </div>
                 <div class="info-card">
@@ -808,7 +807,7 @@
                     <h3 style="margin-top:0;">Platform</h3>
                     <div class="footer-links">
                         <a href="{{ route('platform.register') }}">Start Free Trial</a>
-                        <a href="{{ route('platform.demo') }}">Book Live Demo</a>
+                        <a href="{{ route('platform.demo-login') }}">Demo Login</a>
                         <a href="#pricing">View Pricing</a>
                     </div>
                 </div>

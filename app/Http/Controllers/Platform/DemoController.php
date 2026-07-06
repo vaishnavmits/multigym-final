@@ -3,65 +3,53 @@
 namespace App\Http\Controllers\Platform;
 
 use App\Http\Controllers\Controller;
-use App\Models\Gym;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class DemoController extends Controller
 {
-    public function index()
+    public function index(): RedirectResponse
     {
-        return view('platform.landing.demo-preview');
+        return redirect()->route('platform.demo-login');
     }
 
-    public function login(): RedirectResponse
+    public function login()
     {
-        $gym = Gym::firstOrCreate(
-            ['name' => 'Northstar Demo Gym'],
-            [
-                'uuid' => Str::uuid()->toString(),
-                'email' => 'demo@multigym.app',
-                'phone' => '555-0101',
-                'address' => '123 Demo Avenue',
-                'status' => true,
-            ]
-        );
+        return view('platform.auth.demo-login');
+    }
 
-        $owner = User::firstOrCreate(
-            ['email' => 'demo-owner@multigym.app'],
-            [
-                'name' => 'Demo Owner',
-                'password' => Hash::make('demo1234'),
-                'role' => 'owner',
-                'gym_id' => $gym->id,
-            ]
-        );
+    public function loginOwner(Request $request): RedirectResponse
+    {
+        return $this->loginAsDemoRole($request, 'demo-owner@example.com', 'Demo Owner', 'owner', 'owner.dashboard');
+    }
 
-        User::firstOrCreate(
-            ['email' => 'demo-trainer@multigym.app'],
-            [
-                'name' => 'Demo Trainer',
-                'password' => Hash::make('demo1234'),
-                'role' => 'trainer',
-                'gym_id' => $gym->id,
-            ]
-        );
+    public function loginTrainer(Request $request): RedirectResponse
+    {
+        return $this->loginAsDemoRole($request, 'demo-trainer@example.com', 'Demo Trainer', 'trainer', 'trainer.dashboard');
+    }
 
-        User::firstOrCreate(
-            ['email' => 'demo-member@multigym.app'],
-            [
-                'name' => 'Demo Member',
-                'password' => Hash::make('demo1234'),
-                'role' => 'member',
-                'gym_id' => $gym->id,
-            ]
-        );
+    public function loginMember(Request $request): RedirectResponse
+    {
+        return $this->loginAsDemoRole($request, 'demo-member@example.com', 'Demo Member', 'member', 'member.dashboard');
+    }
 
-        Auth::login($owner);
+    private function loginAsDemoRole(Request $request, string $email, string $name, string $role, string $dashboardRoute): RedirectResponse
+    {
+        $user = User::where('email', $email)->first();
 
-        return redirect()->route('platform.dashboard');
+        if (! $user) {
+            return redirect()->back()->withErrors([
+                'email' => 'The requested demo account is not available.',
+            ]);
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+        $request->session()->put('demo_mode', true);
+        $request->session()->put('demo_mode_email', $email);
+
+        return redirect()->route($dashboardRoute);
     }
 }

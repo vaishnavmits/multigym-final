@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role'  => \App\Http\Middleware\RoleMiddleware::class,
             'ensure.gym' => \App\SaaS\Tenant\Middleware\EnsureGymTenant::class,
             'ensure.subscription' => \App\SaaS\Tenant\Middleware\EnsureSubscription::class,
+            'demo.mode' => \App\Http\Middleware\DemoModeMiddleware::class,
 
             // Membership expiry middleware
             'check.expiry' => CheckMemberExpiry::class,
