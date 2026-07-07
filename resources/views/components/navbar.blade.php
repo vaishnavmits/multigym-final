@@ -16,9 +16,7 @@
         </nav>
 
         <div class="hidden items-center gap-3 lg:flex">
-            <a href="{{ route('platform.login') }}" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10">Login</a>
-            <a href="{{ route('platform.register') }}" class="rounded-full bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#4f46e5]/30 transition hover:brightness-105">Register</a>
-            <a href="{{ route('platform.demo-login') }}" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10">Demo Login</a>
+            <a href="{{ route('login') }}" class="rounded-full bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#4f46e5]/30 transition hover:brightness-105">Login</a>
         </div>
 
         <button @click="open = !open" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 p-2 text-slate-200 transition hover:bg-white/10 lg:hidden">
@@ -32,9 +30,7 @@
             <a href="#pricing" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Pricing</a>
             <a href="#about" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">About</a>
             <a href="#contact" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Contact</a>
-            <a href="{{ route('platform.login') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Login</a>
-            <a href="{{ route('platform.register') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Register</a>
-            <a href="{{ route('platform.demo-login') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Demo Login</a>
+            <a href="{{ route('login') }}" class="block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 transition hover:bg-white/10">Login</a>
         </div>
     </div>
 </header>

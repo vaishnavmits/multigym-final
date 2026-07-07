@@ -16,34 +16,8 @@
     <body class="h-full bg-slate-50 text-slate-900 antialiased" x-data="{ sidebarOpen: false, dark: false }">
         @php
             $currentUser = auth()->user();
-            $isDemoMode = session('demo_mode') || in_array(optional($currentUser)->email, ['demo-owner@example.com', 'demo-trainer@example.com', 'demo-member@example.com'], true);
             $role = optional($currentUser)->role ?? '';
         @endphp
-
-        @if($isDemoMode)
-            <div class="fixed inset-x-0 top-0 z-[60] border-b border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-center text-sm font-medium text-cyan-50 backdrop-blur-xl sm:px-6">
-                <div class="font-semibold">Demo Mode</div>
-                <div>You are viewing sample data.</div>
-                <div>Changes are disabled.</div>
-            </div>
-            <script>
-                document.addEventListener('DOMContentLoaded', function () {
-                    const patterns = ['add', 'create', 'edit', 'delete', 'import', 'export', 'upload', 'settings save', 'subscription changes', 'subscription'];
-                    const shouldHide = (value) => {
-                        const text = (value || '').toLowerCase();
-                        return patterns.some((pattern) => text.includes(pattern));
-                    };
-
-                    document.querySelectorAll('a, button, input[type="submit"], input[type="button"]').forEach((element) => {
-                        const label = [element.textContent, element.value, element.getAttribute('title'), element.getAttribute('aria-label')].join(' ');
-                        if (shouldHide(label)) {
-                            element.style.display = 'none';
-                            element.setAttribute('disabled', 'disabled');
-                        }
-                    });
-                });
-            </script>
-        @endif
 
         <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.12),_transparent_32%),linear-gradient(135deg,_#f8fbff_0%,_#f8fafc_100%)]">
             <div class="flex min-h-screen">

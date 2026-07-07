@@ -42,7 +42,7 @@ class AuthenticatedSessionController extends Controller
         }
 
         if ($user->role == 'super_admin') {
-            return redirect()->route('admin.index');
+            return redirect()->route('platform.dashboard');
         }
 
         if ($user->role == 'owner') {

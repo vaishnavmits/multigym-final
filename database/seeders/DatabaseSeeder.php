@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Gym;
 use App\Models\Membership;
+use Database\Seeders\PlatformAdminSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -112,5 +113,7 @@ class DatabaseSeeder extends Seeder
                 'gym_id' => $gym->id,
             ]
         );
+
+        $this->call(PlatformAdminSeeder::class);
     }
 }

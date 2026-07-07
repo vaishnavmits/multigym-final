@@ -32,7 +32,7 @@
                                 <li>Process payments and subscriptions</li>
                             @endif
                         </ul>
-                        <a href="{{ route('platform.register') }}" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:brightness-105">Choose {{ $plan->name }}</a>
+                        <a href="{{ route('login') }}" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:brightness-105">Login to view {{ $plan->name }}</a>
                     </article>
                 @endforeach
             </div>

@@ -23,7 +23,8 @@ use App\Http\Controllers\LandingPageController;
 | PUBLIC
 |--------------------------------------------------------------------------
 */
-Route::get('/', [LandingPageController::class, 'index']);
+Route::get('/', [LandingPageController::class, 'index'])->name('home');
+Route::get('/home', [LandingPageController::class, 'index'])->name('home.public');
 
 /*
 |--------------------------------------------------------------------------

@@ -36,8 +36,7 @@
         <div class="mt-5 rounded-[1.1rem] border border-dashed border-white/10 bg-slate-900/60 p-5 text-sm text-slate-400">
             <p>No active subscription found. Start your trial or choose a plan to unlock the full experience.</p>
             <div class="mt-4">
-                <a href="{{ route('platform.register') }}" class="inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">Start Trial</a>
-            </div>
+                <a href="{{ route('platform.plans') }}" class="inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">View plans</a>
         </div>
     @endif
 </div>

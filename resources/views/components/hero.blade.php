@@ -9,8 +9,7 @@
             <h1 class="mt-8 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">Manage gyms, teams and memberships from one unified owner dashboard.</h1>
             <p class="mt-6 max-w-xl text-lg leading-8 text-slate-300">MultiGym powers gym operators with real tenant-aware workflows, subscription controls, attendance tracking and workout plan management.</p>
             <div class="mt-10 flex flex-wrap gap-4">
-                <a href="{{ route('platform.register') }}" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#4f46e5] to-[#06b6d4] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#4f46e5]/30 transition hover:brightness-110">Start free trial</a>
-                <a href="{{ route('platform.demo-login') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/10">Demo login</a>
+                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#4f46e5] to-[#06b6d4] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#4f46e5]/30 transition hover:brightness-110">Login</a>
             </div>
             <div class="mt-12 grid gap-4 sm:grid-cols-2">
                 @foreach(array_slice($modules, 0, 2) as $module)

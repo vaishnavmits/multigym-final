@@ -15,6 +15,9 @@ class SubscriptionPlan extends Model
         'price',
         'billing_interval',
         'interval_unit',
+        'gym_limit',
+        'member_limit',
+        'trainer_limit',
         'features',
         'is_active',
     ];

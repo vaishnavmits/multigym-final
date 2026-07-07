@@ -14,17 +14,15 @@
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-400">Platform</h3>
                 <div class="mt-5 space-y-3 text-sm">
-                    <a href="{{ route('platform.register') }}" class="block text-slate-300 transition hover:text-white">Start free trial</a>
-                    <a href="{{ route('platform.demo-login') }}" class="block text-slate-300 transition hover:text-white">Demo login</a>
+                    <a href="{{ route('login') }}" class="block text-slate-300 transition hover:text-white">Login</a>
                     <a href="#pricing" class="block text-slate-300 transition hover:text-white">View pricing</a>
                 </div>
             </div>
             <div>
                 <h3 class="text-sm font-semibold uppercase tracking-[0.32em] text-slate-400">Access</h3>
                 <div class="mt-5 space-y-3 text-sm">
-                    <a href="{{ route('platform.login') }}" class="block text-slate-300 transition hover:text-white">Platform login</a>
-                    <a href="{{ route('platform.register') }}" class="block text-slate-300 transition hover:text-white">Create account</a>
-                    <a href="{{ route('platform.dashboard') }}" class="block text-slate-300 transition hover:text-white">Owner dashboard</a>
+                    <a href="{{ route('login') }}" class="block text-slate-300 transition hover:text-white">Login</a>
+                    <a href="{{ route('platform.dashboard') }}" class="block text-slate-300 transition hover:text-white">Platform dashboard</a>
                 </div>
             </div>
         </div>
