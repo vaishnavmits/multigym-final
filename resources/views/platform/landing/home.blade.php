@@ -6,7 +6,7 @@
         <div class="space-y-8">
             <div class="inline-flex items-center gap-3 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-200 backdrop-blur">
                 <span class="inline-flex h-2.5 w-2.5 rounded-full bg-cyan-400"></span>
-                Premium SaaS for modern fitness operations
+                Premium platform for modern fitness operations
             </div>
             <div class="space-y-5">
                 <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -71,22 +71,7 @@
         </div>
     </section>
 
-    <section class="mt-20 rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl shadow-slate-950/20 backdrop-blur-xl lg:p-10">
-        <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div class="space-y-3">
-                <p class="text-base font-semibold text-cyan-300">Trusted by ambitious fitness teams</p>
-                <h2 class="text-3xl font-semibold text-white">A premium experience for studios, franchises and fast-growing gym operators.</h2>
-            </div>
-            <div class="grid gap-4 sm:grid-cols-2">
-                @foreach(['EliteFit', 'PulseGym', 'CoreWorks', 'LiftLab'] as $brand)
-                    <div class="rounded-[1.3rem] border border-white/10 bg-slate-900/80 p-5 text-slate-300">
-                        <p class="text-sm font-semibold text-white">{{ $brand }}</p>
-                        <p class="mt-2 text-sm text-slate-400">Modern operations, smoother member journeys and better visibility.</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <div class="mt-12"></div>
 
     <section class="mt-20 grid gap-6 lg:grid-cols-3">
         <div class="rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 shadow-xl shadow-slate-950/20">
@@ -112,29 +97,6 @@
         </div>
     </section>
 
-    <section class="mt-20 rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 shadow-2xl shadow-slate-950/20 lg:p-10">
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-                <p class="text-sm uppercase tracking-[0.28em] text-cyan-300">What operators say</p>
-                <h2 class="mt-3 text-3xl font-semibold text-white">Teams love the clarity and speed of the experience.</h2>
-            </div>
-            <a href="{{ route('platform.register') }}" class="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/50">Start your trial</a>
-        </div>
-        <div class="mt-8 grid gap-6 lg:grid-cols-3">
-            @foreach([
-                ['name'=>'Tara M.','role'=>'Owner, PulseGym','quote'=>'The new dashboard gave us a clear view of every branch from day one.'],
-                ['name'=>'Mina C.','role'=>'Operations Lead, CoreWorks','quote'=>'It feels polished, fast and genuinely easier to manage than anything else we tried.'],
-                ['name'=>'Darren P.','role'=>'Head Coach, EliteFit','quote'=>'Our team adopted it instantly because the experience is so intuitive.'],
-            ] as $testimonial)
-                <div class="rounded-[1.5rem] border border-white/10 bg-slate-900/80 p-6">
-                    <p class="text-sm leading-7 text-slate-300">“{{ $testimonial['quote'] }}”</p>
-                    <div class="mt-5">
-                        <p class="font-semibold text-white">{{ $testimonial['name'] }}</p>
-                        <p class="text-sm text-slate-400">{{ $testimonial['role'] }}</p>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </section>
+    <div class="mt-12"></div>
 </div>
 @endsection

@@ -10,12 +10,12 @@ class GymController extends Controller
     /**
      * Display a listing of the resource.
      */
-   public function index()
-{
+    public function index()
+    {
     $gyms = Gym::all();
 
     return view('gyms.index', compact('gyms'));
-}
+    }
 
     /**
      * Show the form for creating a new resource.

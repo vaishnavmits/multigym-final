@@ -8,6 +8,10 @@
             <h1 class="mt-2 text-3xl font-semibold text-white">Welcome back to your command center.</h1>
             <p class="mt-2 text-sm text-slate-400">Manage your subscriptions, gyms and growth levers from a premium workspace.</p>
         </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <a href="{{ route('platform.register') }}" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-cyan-400/40">Create New Gym</a>
+            <a href="{{ route('platform.demo-login') }}" class="rounded-full bg-gradient-to-r from-cyan-400 to-sky-500 px-4 py-2 text-sm font-semibold text-slate-950">Demo Login</a>
+        </div>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
@@ -18,12 +22,14 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-semibold text-white">Quick actions</h3>
-                    <p class="mt-1 text-sm text-slate-400">Jump into the most common admin areas.</p>
+                        <p class="mt-1 text-sm text-slate-400">Jump into the most common next steps.</p>
+                    </div>
+                </div>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <a href="{{ route('platform.register') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">➕ Create a new gym</a>
+                    <a href="{{ route('platform.demo-login') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">▶️ Demo Login</a>
                 </div>
             </div>
-            <div class="mt-5 grid gap-3 sm:grid-cols-2">
-                    <a href="{{ route('platform.gyms') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">Manage gyms</a>
-                    <a href="{{ route('platform.plans') }}" class="rounded-[1.1rem] border border-white/10 bg-slate-900/70 p-4 text-sm text-slate-300 transition hover:border-cyan-400/40 hover:text-white">Review plans</a>
         </div>
 
         <div class="dashboard-surface rounded-[1.6rem] border border-white/10 p-6 shadow-2xl shadow-slate-950/20">

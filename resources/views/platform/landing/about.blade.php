@@ -5,7 +5,7 @@
     <div class="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div class="space-y-6">
             <p class="text-sm uppercase tracking-[0.32em] text-cyan-300">About MultiGym</p>
-            <h1 class="text-4xl font-semibold text-white sm:text-5xl">A SaaS platform built for modern gym operators.</h1>
+            <h1 class="text-4xl font-semibold text-white sm:text-5xl">A platform built for modern gym operators.</h1>
             <p class="text-base leading-8 text-slate-400">MultiGym brings fitness operations, team collaboration, and performance analytics into one modern software experience.</p>
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="rounded-3xl bg-slate-900/90 p-6 shadow-2xl shadow-slate-950/30">

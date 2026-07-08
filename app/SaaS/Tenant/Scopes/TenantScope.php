@@ -10,6 +10,17 @@ class TenantScope implements Scope
 {
     public function apply(Builder $builder, Model $model): void
     {
+        // If the application is in demo mode for this session, limit to the seeded demo gym
+        if (session('demo_mode')) {
+            $demoGymId = \App\Models\Gym::where('email', 'demo@example.com')->value('id');
+
+            if ($demoGymId) {
+                $builder->where($model->getTable() . '.gym_id', $demoGymId);
+            }
+
+            return;
+        }
+
         $gymId = current_gym_id();
 
         if ($gymId === null || $this->isGlobalAdmin()) {

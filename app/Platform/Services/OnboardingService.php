@@ -42,10 +42,10 @@ class OnboardingService
                 $this->assignTrial->handle($gym);
                 Log::info('Subscription assigned', ['gym_id' => $gym->id]);
 
-                $response = $this->loginOwner->handle($owner, $request);
-                Log::info('Login complete', ['user_id' => $owner->id, 'gym_id' => $gym->id]);
+                Log::info('Registration complete', ['user_id' => $owner->id, 'gym_id' => $gym->id]);
 
-                return $response;
+                // Redirect to login page instead of auto-logging in
+                return redirect()->route('platform.onboarding.complete');
             });
         } catch (Throwable $exception) {
             Log::error('Onboarding failed', [

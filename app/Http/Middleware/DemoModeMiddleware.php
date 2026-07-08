@@ -8,16 +8,19 @@ use Symfony\Component\HttpFoundation\Response;
 
 class DemoModeMiddleware
 {
-    private const DEMO_EMAILS = [
-        'demo-owner@example.com',
-        'demo-trainer@example.com',
-        'demo-member@example.com',
-    ];
-
     public function handle(Request $request, Closure $next): Response
     {
         if ($this->isDemoRequest($request) && $this->isWriteRequest($request)) {
-            return response('Demo Mode: Changes are disabled.', 403);
+            // For API requests, return JSON response
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Demo Mode: Changes are disabled. This is read-only demo data.',
+                ], 403);
+            }
+
+            // For form submissions, redirect back with warning message
+            return redirect()->back()->with('demo_warning', 'Demo Mode: You cannot make changes to demo data. This is a read-only demonstration.');
         }
 
         return $next($request);

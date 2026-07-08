@@ -5,7 +5,7 @@
     <div class="space-y-6 text-center">
         <p class="text-sm uppercase tracking-[0.32em] text-cyan-300">All-in-one fitness management</p>
         <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Everything your gym needs to run, retain, and grow.</h1>
-        <p class="mx-auto max-w-2xl text-base leading-8 text-slate-400">MultiGym brings every member, trainer, attendance, payment and report workflow into one easy-to-use SaaS platform.</p>
+        <p class="mx-auto max-w-2xl text-base leading-8 text-slate-400">MultiGym brings every member, trainer, attendance, payment and report workflow into one easy-to-use platform.</p>
     </div>
 
     <div class="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
@@ -23,7 +23,7 @@
             ['title'=>'Notifications','desc'=>'Notify teams and members with built-in alerts and announcements.','bg'=>'from-purple-500 to-indigo-500'],
             ['title'=>'Cloud Backup','desc'=>'Secure cloud storage and disaster recovery for your gym data.','bg'=>'from-sky-500 to-cyan-500'],
             ['title'=>'Role Based Access','desc'=>'Control permissions and access for owners, managers, trainers, and members.','bg'=>'from-emerald-500 to-lime-500'],
-            ['title'=>'Mobile Ready','desc'=>'Responsive SaaS experience that works on mobile, tablet, and desktop.','bg'=>'from-pink-500 to-rose-500'],
+            ['title'=>'Mobile Ready','desc'=>'Responsive experience that works on mobile, tablet, and desktop.','bg'=>'from-pink-500 to-rose-500'],
         ]; @endphp
 
         @foreach($features as $feature)

@@ -37,7 +37,8 @@
     </x-nav-link>
 
     {{-- ADMIN --}}
-    @if($role === 'admin')
+    {{-- SUPER ADMIN --}}
+    @if($role === 'super_admin' || $role === 'admin')
 
         <x-nav-link :href="route('gyms.index')">
             Gyms
@@ -76,7 +77,7 @@
         </x-nav-link>
 
         <x-nav-link :href="route('admin.index')">
-            Admin
+            Admin Dashboard
         </x-nav-link>
 
     @endif
@@ -264,8 +265,8 @@
 
     </x-responsive-nav-link>
 
-    {{-- ADMIN --}}
-    @if($role === 'admin')
+    {{-- SUPER ADMIN (Mobile) --}}
+    @if($role === 'super_admin' || $role === 'admin')
 
         <x-responsive-nav-link :href="route('gyms.index')">
             Gyms
@@ -304,7 +305,7 @@
         </x-responsive-nav-link>
 
         <x-responsive-nav-link :href="route('admin.index')">
-            Admin
+            Admin Dashboard
         </x-responsive-nav-link>
 
     @endif

@@ -5,7 +5,7 @@
     <div class="rounded-[2rem] border border-white/10 bg-slate-950/90 p-10 shadow-2xl shadow-slate-950/40">
         <div class="space-y-4 text-center">
             <p class="text-sm uppercase tracking-[0.32em] text-cyan-300">Platform login</p>
-            <h1 class="text-3xl font-semibold text-white">Access your SaaS platform dashboard</h1>
+            <h1 class="text-3xl font-semibold text-white">Access your platform dashboard</h1>
             <p class="text-sm text-slate-400">Login to continue your subscription management and onboarding experience.</p>
         </div>
         <form method="POST" action="{{ route('login') }}" class="mt-10 space-y-6">

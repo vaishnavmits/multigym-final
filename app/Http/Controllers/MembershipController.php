@@ -40,7 +40,7 @@ class MembershipController extends Controller
 
     /*
     |---------------------------------
-    | STORE MEMBERSHIP
+        $gyms = available_gyms();
     |---------------------------------
     */
     public function store(Request $request)
@@ -88,7 +88,7 @@ class MembershipController extends Controller
     |---------------------------------
     | UPDATE MEMBERSHIP
     |---------------------------------
-    */
+        $gyms = available_gyms();
     public function update(Request $request, Membership $membership)
     {
         $this->authorize('update', $membership);

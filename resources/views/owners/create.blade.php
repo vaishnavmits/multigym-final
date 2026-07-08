@@ -51,11 +51,14 @@
 
             <label>Gym</label>
 
+            @php
+                $gymOptions = session('demo_mode') ? $gyms->where('email', 'demo@example.com') : $gyms;
+            @endphp
             <select
                 name="gym_id"
                 class="border p-2 w-full">
 
-                @foreach($gyms as $gym)
+                @foreach($gymOptions as $gym)
 
                     <option value="{{ $gym->id }}">
                         {{ $gym->name }}

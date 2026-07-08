@@ -18,6 +18,7 @@ class OwnerController extends Controller
     public function create()
     {
         $gyms = Gym::all();
+
         return view('owners.create', compact('gyms'));
     }
 
@@ -60,6 +61,7 @@ class OwnerController extends Controller
     {
         $owner = User::where('role', 'owner')->findOrFail($id);
         $gyms = Gym::all();
+
         return view('owners.edit', compact('owner', 'gyms'));
     }
 

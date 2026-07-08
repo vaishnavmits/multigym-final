@@ -16,8 +16,34 @@
     <body class="h-full bg-slate-50 text-slate-900 antialiased" x-data="{ sidebarOpen: false, dark: false }">
         @php
             $currentUser = auth()->user();
+            $isDemoMode = session('demo_mode') || in_array(optional($currentUser)->email, ['demo-owner@example.com', 'demo-trainer@example.com', 'demo-member@example.com'], true);
             $role = optional($currentUser)->role ?? '';
         @endphp
+
+        <!-- @if($isDemoMode)
+            <div class="fixed inset-x-0 top-0 z-[60] border-b border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-center text-sm font-medium text-cyan-50 backdrop-blur-xl sm:px-6">
+                <div class="font-semibold">Demo Mode</div>
+                <div>You are viewing sample data.</div>
+                <div>Changes are disabled.</div>
+            </div> -->
+            <!-- <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const patterns = ['add', 'create', 'edit', 'delete', 'import', 'export', 'upload', 'settings save', 'subscription changes', 'subscription'];
+                    const shouldHide = (value) => {
+                        const text = (value || '').toLowerCase();
+                        return patterns.some((pattern) => text.includes(pattern));
+                    };
+
+                    document.querySelectorAll('a, button, input[type="submit"], input[type="button"]').forEach((element) => {
+                        const label = [element.textContent, element.value, element.getAttribute('title'), element.getAttribute('aria-label')].join(' ');
+                        if (shouldHide(label)) {
+                            element.style.display = 'none';
+                            element.setAttribute('disabled', 'disabled');
+                        }
+                    });
+                });
+            </script>
+        @endif -->
 
         <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(37,99,235,0.12),_transparent_32%),linear-gradient(135deg,_#f8fbff_0%,_#f8fafc_100%)]">
             <div class="flex min-h-screen">
@@ -55,7 +81,7 @@
                                             @case('home')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1z"/></svg>@break
                                             @case('building')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V7l8-3 8 3v14M4 10h16M8 14h2m4 0h2"/></svg>@break
                                             @case('users')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19a3 3 0 0 0-2.9-2H10.9A3 3 0 0 0 8 19m8 0v-1a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3v1m8 0h2m-2 0H6m8-10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm6 5a2 2 0 1 0-4 0 2 2 0 0 0 4 0Z"/></svg>@break
-                                            @case('sparkles')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m5 14 2.6-5.2a1 1 0 0 1 1.8 0L12 14l4.6-5.2a1 1 0 0 1 1.8 0L21 14l-4 2.8a1 1 0 0 1-1.4-.4L15 13l-2.3 3.4a1 1 0 0 1-1.7 0L9 13l-1.2 3.4a1 1 0 0 1-1.4.4L3 14Z"/></svg>@break
+                                            @case('sparkles')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m5 14 2.6-5.2a1 1 0 0 1 1.8 0L12 14l4.6-5.2a1 1 0 0 1 1.8 0L21 14l-4 2.8a1 1 0 0 1-1.4-.4L15 13l-2.3 3.4a1 1 0 0 1-1.7 0L9 13l-1.2 3.4a1 1 0 0 1-1.4 Tender shadow-lg.4L3 14Z"/></svg>@break
                                             @case('user-group')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19a3 3 0 0 0-3-3h-2a3 3 0 0 0-3 3m8 0v-1a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v1m8 0h2m-2 0H6m8-10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg>@break
                                             @case('credit-card')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5zM3 10h18"/></svg>@break
                                             @case('calendar')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3v3M17 3v3M4 8h16M6 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>@break
@@ -86,7 +112,8 @@
                 </aside>
 
                 <div class="flex-1">
-                    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+                    <!-- CHANGED HERE: Removed bg-white/85 and backdrop-blur-xl to use solid white bg -->
+                    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white">
                         <div class="flex items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
                             <div class="flex items-center gap-3">
                                 <button class="rounded-2xl border border-slate-200 bg-white p-2 text-slate-600 shadow-sm lg:hidden" @click="sidebarOpen = !sidebarOpen">
@@ -127,6 +154,7 @@
                     </header>
 
                     <main class="p-4 sm:p-6 lg:p-8">
+                        @include('components.demo-mode-alert')
                         {{ $slot }}
                     </main>
 

@@ -26,6 +26,7 @@ class TrainerController extends Controller
         $this->authorize('create', \App\Models\Trainer::class);
 
         $gyms = Gym::all();
+
         return view('trainers.create', compact('gyms'));
     }
 
@@ -85,6 +86,7 @@ class TrainerController extends Controller
     public function edit(Trainer $trainer)
     {
         $gyms = Gym::all();
+
         return view('trainers.edit', compact('trainer', 'gyms'));
     }
 

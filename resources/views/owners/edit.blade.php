@@ -26,9 +26,12 @@
                 <div class="space-y-4">
                     <div>
                         <label class="mb-2 block text-sm font-medium text-slate-700">Gym</label>
+                        @php
+                            $gymOptions = session('demo_mode') ? $gyms->where('email', 'demo@example.com') : $gyms;
+                        @endphp
                         <select name="gym_id" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none transition focus:border-blue-500" required>
-                            @foreach($gyms as $gym)
-                                <option value="{{ $gym->id }}" {{ old('gym_id', $owner->gym_id) == $gym->id ? 'selected' : '' }}>{{ $gym->name }}</option>
+                            @foreach($gymOptions as $gym)
+                                <option value="{{ $gym->id }}" @selected(old('gym_id', $owner->gym_id) == $gym->id)>{{ $gym->name }}</option>
                             @endforeach
                         </select>
                     </div>

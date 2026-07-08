@@ -11,7 +11,7 @@
     <div class="mt-16 space-y-4">
         @php
             $faqs = [
-                ['question'=>'How does SaaS work?','answer'=>'MultiGym is delivered via the cloud. You manage gyms and members without hosting software locally, and your data stays secure in the platform.'],
+                ['question'=>'How does the platform work?','answer'=>'MultiGym is delivered via the cloud. You manage gyms and members without hosting software locally, and your data stays secure in the platform.'],
                 ['question'=>'Can I upgrade later?','answer'=>'Yes. Start with a smaller plan and scale as your gym grows. Upgrades are designed for seamless transitions.'],
                 ['question'=>'Can I manage multiple branches?','answer'=>'Absolutely. MultiGym supports branch-level management so you can run one or many locations from a single platform.'],
                 ['question'=>'How secure is my data?','answer'=>'The platform is designed with tenant isolation and secure role-based access, so each gym’s data is separated and protected.'],

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>MultiGym SaaS | Gym Management for Operators</title>
-    <meta name="description" content="MultiGym is a gym management SaaS platform with tenant-aware gym operations, memberships, trainers, attendance, payments and subscription plans." />
+    <title>MultiGym  | Gym Management for Operators</title>
+    <meta name="description" content="MultiGym is a gym management platform with tenant-aware gym operations, memberships, trainers, attendance, payments and subscription plans." />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -14,6 +14,8 @@
         <x-navbar />
         <x-hero :dashboard-metrics="$dashboardMetrics" :modules="$features" />
         <x-feature-section :features="$features" />
+        <x-why-choose-section />
+        <x-trust-section />
         <x-pricing-section :plans="$plans" />
         <x-about-section :modules="$features" />
         <x-footer />

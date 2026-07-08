@@ -29,3 +29,4 @@ if (!function_exists('tenant_id')) {
         return current_gym_id();
     }
 }
+

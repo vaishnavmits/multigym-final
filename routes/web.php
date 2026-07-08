@@ -23,8 +23,7 @@ use App\Http\Controllers\LandingPageController;
 | PUBLIC
 |--------------------------------------------------------------------------
 */
-Route::get('/', [LandingPageController::class, 'index'])->name('home');
-Route::get('/home', [LandingPageController::class, 'index'])->name('home.public');
+Route::get('/', [LandingPageController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
@@ -50,15 +49,16 @@ Route::middleware(['auth'])->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| ADMIN
+| SUPER ADMIN
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:admin'])->group(function () {
+Route::middleware(['auth','role:super_admin'])->group(function () {
 
     Route::resource('gyms', GymController::class);
     Route::resource('owners', OwnerController::class);
 
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 });
 
 Route::middleware(['auth','role:admin,owner'])->group(function () {
@@ -71,7 +71,7 @@ Route::middleware(['auth','role:admin,owner'])->group(function () {
 | ADMIN + OWNER
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:admin,owner'])->group(function () {
+Route::middleware(['auth','role:admin,owner','demo.mode'])->group(function () {
 
     Route::resource('trainers', TrainerController::class);
     Route::resource('memberships', MembershipController::class);
@@ -94,7 +94,7 @@ Route::middleware(['auth','role:admin,owner'])->group(function () {
 | ADMIN + OWNER + TRAINER
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:admin,super_admin,owner,trainer'])->group(function () {
+Route::middleware(['auth','role:admin,super_admin,owner,trainer','demo.mode'])->group(function () {
 
     Route::resource('members', MemberController::class);
     Route::resource('attendances', AttendanceController::class);

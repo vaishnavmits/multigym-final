@@ -12,19 +12,18 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen bg-slate-950 font-sans text-slate-900 antialiased">
-        <style>.hero-section{display:none}</style>
+    <body class="min-h-screen bg-[#08111F] font-sans text-slate-100 antialiased">
         @include('layouts.site-header')
 
-        <div class="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_35%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_45%,_#f8fafc_100%)] px-4 py-12 sm:px-6 lg:px-8">
-            <div class="w-full max-w-md overflow-hidden rounded-[32px] border border-white/70 bg-white/80 p-8 shadow-[0_25px_90px_rgba(15,23,42,0.12)] backdrop-blur">
-                <div class="mb-8 flex justify-center">
-                    <a href="/" class="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20">
-                        <x-application-logo class="h-8 w-8 fill-current" />
-                    </a>
-                </div>
+        <div class="relative min-h-screen overflow-hidden bg-[#08111F] px-4 py-10 sm:px-6 lg:px-8">
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.14),_transparent_35%)] blur-3xl"></div>
+            <div class="pointer-events-none absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute right-0 top-32 h-60 w-60 rounded-full bg-sky-500/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-10 left-0 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+            <main class="relative mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center">
                 {{ $slot }}
-            </div>
+            </main>
         </div>
     </body>
 </html>

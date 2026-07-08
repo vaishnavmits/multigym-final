@@ -12,15 +12,15 @@
         @foreach([
             [
                 'icon' => '👑',
-                'title' => 'Owner Demo',
-                'description' => 'Explore the complete gym management platform including dashboard, members, trainers, payments, reports, subscriptions and settings.',
+                'title' => 'Gym Owner',
+                'description' => 'Explore the complete gym management platform including dashboard, members, trainers, payments, reports and settings.',
                 'button' => 'Login as Owner',
                 'route' => 'platform.demo-login.owner',
                 'accent' => 'from-cyan-400/20 via-sky-500/10 to-blue-600/20',
             ],
             [
                 'icon' => '🏋️',
-                'title' => 'Trainer Demo',
+                'title' => 'Trainer',
                 'description' => 'Manage assigned members, attendance, workout plans and schedules.',
                 'button' => 'Login as Trainer',
                 'route' => 'platform.demo-login.trainer',
@@ -28,7 +28,7 @@
             ],
             [
                 'icon' => '💪',
-                'title' => 'Member Demo',
+                'title' => 'Member',
                 'description' => 'View workouts, attendance, membership details and progress.',
                 'button' => 'Login as Member',
                 'route' => 'platform.demo-login.member',

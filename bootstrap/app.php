@@ -18,7 +18,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'role'  => \App\Http\Middleware\RoleMiddleware::class,
-            'super_admin' => \App\Http\Middleware\SuperAdminMiddleware::class,
             'ensure.gym' => \App\SaaS\Tenant\Middleware\EnsureGymTenant::class,
             'ensure.subscription' => \App\SaaS\Tenant\Middleware\EnsureSubscription::class,
             'demo.mode' => \App\Http\Middleware\DemoModeMiddleware::class,

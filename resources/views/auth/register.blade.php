@@ -6,7 +6,7 @@
             <p class="mt-2 text-sm text-slate-500">Join the platform and start managing your fitness operations.</p>
         </div>
 
-        <form method="POST" action="{{ route('register') }}" class="space-y-5">
+        <form method="POST" action="{{ route('platform.register.store') }}" class="space-y-5">
             @csrf
 
             <div>
