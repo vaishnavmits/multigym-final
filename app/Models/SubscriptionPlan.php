@@ -18,6 +18,9 @@ class SubscriptionPlan extends Model
         'gym_limit',
         'member_limit',
         'trainer_limit',
+        'branch_limit',
+        'trial_days',
+        'description',
         'features',
         'is_active',
     ];

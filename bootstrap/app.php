@@ -5,6 +5,9 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Configuration\Exceptions;
 
 use App\Http\Middleware\CheckMemberExpiry;
+use App\Http\Middleware\SubscriptionAccessMiddleware;
+use App\Http\Middleware\SubscriptionLimitMiddleware;
+use App\Http\Middleware\EnsureTrialActive;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -21,6 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'ensure.gym' => \App\SaaS\Tenant\Middleware\EnsureGymTenant::class,
             'ensure.subscription' => \App\SaaS\Tenant\Middleware\EnsureSubscription::class,
             'demo.mode' => \App\Http\Middleware\DemoModeMiddleware::class,
+            'subscription.access' => SubscriptionAccessMiddleware::class,
+            'subscription.limit' => SubscriptionLimitMiddleware::class,
+            'trial.active' => EnsureTrialActive::class,
 
             // Membership expiry middleware
             'check.expiry' => CheckMemberExpiry::class,

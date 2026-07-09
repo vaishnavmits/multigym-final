@@ -16,6 +16,11 @@ return new class extends Migration
             $table->decimal('price', 10, 2)->default(0.00);
             $table->integer('billing_interval')->default(30);
             $table->string('interval_unit')->default('days');
+            $table->integer('member_limit')->nullable();
+            $table->integer('trainer_limit')->nullable();
+            $table->integer('branch_limit')->nullable();
+            $table->integer('trial_days')->default(14);
+            $table->text('description')->nullable();
             $table->json('features')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();

@@ -113,5 +113,6 @@
             <div class="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-500">© {{ date('Y') }} MultiGym. All rights reserved.</div>
         </footer>
     </div>
+    @stack('scripts')
 </body>
 </html>

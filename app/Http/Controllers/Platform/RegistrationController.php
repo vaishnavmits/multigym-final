@@ -13,9 +13,23 @@ use Illuminate\Support\Facades\Auth;
 
 class RegistrationController extends Controller
 {
-    public function showRegistrationForm()
+    public function showRegistrationForm(Request $request)
     {
-        return view('platform.auth.register-gym');
+        $planId = $request->query('plan_id');
+        $plan = null;
+
+        if (! $planId) {
+            return redirect()->route('platform.choose-subscription');
+        }
+
+        $plan = SubscriptionPlan::find($planId);
+        if (! $plan || ! $plan->is_active) {
+            return redirect()->route('platform.choose-subscription')->with('error', 'Invalid or unavailable plan.');
+        }
+
+        $availablePlans = SubscriptionPlan::where('is_active', true)->orderBy('price')->get();
+
+        return view('platform.auth.register-gym', compact('plan', 'availablePlans'));
     }
 
     public function register(Request $request, OnboardingService $onboardingService)
@@ -30,6 +44,7 @@ class RegistrationController extends Controller
             'state' => 'required|string|max:120',
             'country' => 'required|string|max:120',
             'password' => 'required|string|min:8|confirmed',
+            'plan_id' => 'required|exists:subscription_plans,id',
         ]);
 
         if (User::where('email', $validated['email'])->exists()) {
@@ -38,65 +53,38 @@ class RegistrationController extends Controller
             ]);
         }
 
+        // Validate plan
+        $plan = SubscriptionPlan::find($validated['plan_id']);
+        if (!$plan || !$plan->is_active) {
+            throw ValidationException::withMessages([
+                'plan_id' => 'The selected plan is not available.',
+            ]);
+        }
+
         return $onboardingService->register($validated, $request);
     }
 
     public function chooseSubscription()
     {
-        return view('platform.onboarding.choose-subscription');
+        $plans = SubscriptionPlan::where('is_active', true)->get();
+        return view('platform.onboarding.choose-subscription', compact('plans'));
     }
 
     public function submitSubscription(Request $request)
     {
         $request->validate([
-            'plan' => 'required|string|in:basic,professional,enterprise',
+            'plan_id' => 'required|exists:subscription_plans,id',
         ]);
 
-        $user = Auth::user();
+        $planId = $request->input('plan_id');
+        $plan = SubscriptionPlan::find($planId);
 
-        if (! $user || ! $user->gym_id) {
-            return redirect()->route('platform.register')->with('error', 'Please complete registration first.');
+        if (!$plan || !$plan->is_active) {
+            return redirect()->route('platform.choose-subscription')->with('error', 'The selected plan is not available.');
         }
 
-        $plan = $request->input('plan');
-        $planModel = SubscriptionPlan::firstOrCreate(
-            ['slug' => $plan],
-            [
-                'name' => ucfirst($plan),
-                'price' => match ($plan) {
-                    'professional' => 99.00,
-                    'enterprise' => 199.00,
-                    default => 49.00,
-                },
-                'billing_interval' => 30,
-                'interval_unit' => 'days',
-                'features' => [],
-                'is_active' => true,
-            ]
-        );
-
-        $subscription = Subscription::where('gym_id', $user->gym_id)->latest()->first();
-
-        if ($subscription) {
-            $subscription->update([
-                'plan_id' => $planModel->id,
-                'status' => 'active',
-                'starts_at' => now()->toDateString(),
-                'ends_at' => now()->addDays(30)->toDateString(),
-                'metadata' => array_merge($subscription->metadata ?? [], ['plan' => $plan, 'selected_at' => now()->toDateTimeString()]),
-            ]);
-        } else {
-            Subscription::create([
-                'gym_id' => $user->gym_id,
-                'plan_id' => $planModel->id,
-                'status' => 'active',
-                'starts_at' => now()->toDateString(),
-                'ends_at' => now()->addDays(30)->toDateString(),
-                'metadata' => ['plan' => $plan, 'selected_at' => now()->toDateTimeString()],
-            ]);
-        }
-
-        return redirect()->route('platform.onboarding.complete');
+        // Redirect to registration with the selected plan
+        return redirect()->route('platform.register', ['plan_id' => $planId]);
     }
 
     public function complete()

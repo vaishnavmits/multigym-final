@@ -16,8 +16,11 @@
     <body class="h-full bg-slate-50 text-slate-900 antialiased" x-data="{ sidebarOpen: false, dark: false }">
         @php
             $currentUser = auth()->user();
+            $accessService = app(\App\Services\SubscriptionAccessService::class);
             $isDemoMode = session('demo_mode') || in_array(optional($currentUser)->email, ['demo-owner@example.com', 'demo-trainer@example.com', 'demo-member@example.com'], true);
             $role = optional($currentUser)->role ?? '';
+            $canViewReports = $accessService->canUseFeature('reports');
+            $canViewRevenue = $accessService->canUseFeature('analytics');
         @endphp
 
         <!-- @if($isDemoMode)
@@ -75,7 +78,7 @@
 
                             @foreach($navItems as $item)
                                 @php $isAdminOnly = in_array($item['label'], ['Gyms','Owners']); @endphp
-                                @if(!$isAdminOnly || $role === 'admin')
+                                @if((!$isAdminOnly || $role === 'admin') && ($item['label'] !== 'Reports' || $canViewReports) && ($item['label'] !== 'Revenue' || $canViewRevenue))
                                     <a href="{{ route($item['route']) }}" class="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition hover:bg-white/10 {{ request()->routeIs($item['route']) ? 'bg-blue-600/80 text-white shadow-lg' : 'text-slate-300 hover:text-white' }}">
                                         @switch($item['icon'])
                                             @case('home')<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1z"/></svg>@break
@@ -192,7 +195,7 @@
                         ['label' => 'Reports', 'route' => 'reports.index'],
                         ['label' => 'Revenue', 'route' => 'revenue.index'],
                     ] as $item)
-                        @if($role === 'admin' || !in_array($item['label'], ['Gyms','Owners']))
+                        @if(($role === 'admin' || !in_array($item['label'], ['Gyms','Owners'])) && ($item['label'] !== 'Reports' || $canViewReports) && ($item['label'] !== 'Revenue' || $canViewRevenue))
                             <a href="{{ route($item['route']) }}" class="flex items-center rounded-2xl px-3 py-2.5 text-sm font-medium {{ request()->routeIs($item['route']) ? 'bg-blue-600/80 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">{{ $item['label'] }}</a>
                         @endif
                     @endforeach

@@ -2,8 +2,9 @@
 
 use App\Models\Gym;
 use App\Models\Subscription;
+use App\Models\SubscriptionPlan;
 use App\Models\User;
-use App\Platform\Actions\AssignTrialSubscriptionAction;
+use App\Platform\Actions\AssignPlanSubscriptionAction;
 use App\Platform\Actions\CreateGymAction;
 use App\Platform\Actions\CreateOwnerAction;
 use App\Platform\Actions\InitializeGymAction;
@@ -12,8 +13,22 @@ use App\Platform\Services\OnboardingService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
-it('redirects new registrations to subscription selection and creates an initial subscription', function () {
-    $response = $this->post('/register-gym', [
+it('redirects new registrations to onboarding complete after creating subscription', function () {
+    $plan = SubscriptionPlan::create([
+        'name' => 'Starter',
+        'slug' => 'starter-test-' . rand(1000, 9999),
+        'price' => 999.00,
+        'billing_interval' => 30,
+        'interval_unit' => 'days',
+        'member_limit' => 100,
+        'trainer_limit' => 5,
+        'branch_limit' => 1,
+        'trial_days' => 14,
+        'features' => ['member_management', 'trainer_management', 'attendance', 'email_notifications'],
+        'is_active' => true,
+    ]);
+
+    $response = $this->post(route('platform.register.store'), [
         'gym_name' => 'Northstar Fitness',
         'owner_name' => 'Ava Carter',
         'email' => 'ava@example.com',
@@ -24,27 +39,42 @@ it('redirects new registrations to subscription selection and creates an initial
         'country' => 'USA',
         'password' => 'password123',
         'password_confirmation' => 'password123',
+        'plan_id' => $plan->id,
     ]);
 
-    $response->assertRedirect(route('platform.choose-subscription'));
-    $this->assertAuthenticated();
+    $response->assertRedirect(route('platform.onboarding.complete'));
 
     $owner = User::where('email', 'ava@example.com')->firstOrFail();
     $gym = Gym::findOrFail($owner->gym_id);
 
     $subscription = Subscription::where('gym_id', $gym->id)->latest()->first();
     expect($subscription)->not->toBeNull();
-    expect($subscription->status)->toBe('active');
+    expect($subscription->status)->toBe('trial');
 });
 
+
 it('rejects duplicate onboarding emails with a clear validation message', function () {
+    $plan = SubscriptionPlan::create([
+        'name' => 'Starter',
+        'slug' => 'starter-test-' . rand(1000, 9999),
+        'price' => 999.00,
+        'billing_interval' => 30,
+        'interval_unit' => 'days',
+        'member_limit' => 100,
+        'trainer_limit' => 5,
+        'branch_limit' => 1,
+        'trial_days' => 14,
+        'features' => ['member_management', 'trainer_management', 'attendance', 'email_notifications'],
+        'is_active' => true,
+    ]);
+
     User::factory()->create([
         'name' => 'Existing Owner',
         'email' => 'bodyfit@gmail.com',
         'role' => 'owner',
     ]);
 
-    $response = $this->post('/register', [
+    $response = $this->post(route('platform.register.store'), [
         'gym_name' => 'BodyFit',
         'owner_name' => 'BodyFit Owner',
         'email' => 'bodyfit@gmail.com',
@@ -55,6 +85,7 @@ it('rejects duplicate onboarding emails with a clear validation message', functi
         'country' => 'USA',
         'password' => 'password123',
         'password_confirmation' => 'password123',
+        'plan_id' => $plan->id,
     ]);
 
     $response->assertSessionHasErrors(['email' => 'This email is already registered.']);
@@ -71,7 +102,7 @@ it('rolls back the entire onboarding transaction when a later step fails', funct
                 throw new \RuntimeException('Intentional onboarding failure');
             }
         },
-        new AssignTrialSubscriptionAction(),
+        new AssignPlanSubscriptionAction(),
         app(LoginOwnerAction::class),
     );
 
@@ -99,32 +130,45 @@ it('rolls back the entire onboarding transaction when a later step fails', funct
     expect(Gym::where('email', 'rollback@example.com')->exists())->toBeFalse();
 });
 
-it('persists the selected subscription plan for the authenticated owner', function () {
-    $gym = Gym::create([
-        'uuid' => 'demo-gym-uuid',
-        'name' => 'Demo Gym',
-        'email' => 'demo@example.com',
+it('persists the selected subscription plan during registration', function () {
+    // Create a subscription plan for testing
+    $plan = SubscriptionPlan::create([
+        'name' => 'Professional',
+        'slug' => 'professional-test-' . rand(1000, 9999),
+        'price' => 2499.00,
+        'billing_interval' => 30,
+        'interval_unit' => 'days',
+        'member_limit' => 500,
+        'trainer_limit' => 20,
+        'branch_limit' => 3,
+        'trial_days' => 14,
+        'description' => 'Reports, analytics, email notifications and activity logs.',
+        'features' => ['member_management', 'attendance', 'basic_payments', 'reports', 'analytics'],
+        'is_active' => true,
+    ]);
+
+    $response = $this->post(route('platform.register.store'), [
+        'gym_name' => 'Plan Test Gym',
+        'owner_name' => 'Plan Test Owner',
+        'email' => 'plantest@example.com',
         'phone' => '555-0200',
-        'address' => '1 Demo Avenue',
-        'status' => true,
-    ]);
-
-    $owner = User::factory()->create([
-        'name' => 'Demo Owner',
-        'email' => 'demo-owner@example.com',
-        'role' => 'owner',
-        'gym_id' => $gym->id,
-    ]);
-
-    Auth::login($owner);
-
-    $response = $this->post('/choose-subscription', [
-        'plan' => 'professional',
+        'address' => '1 Plan Avenue',
+        'city' => 'Austin',
+        'state' => 'TX',
+        'country' => 'USA',
+        'password' => 'password123',
+        'password_confirmation' => 'password123',
+        'plan_id' => $plan->id,
     ]);
 
     $response->assertRedirect(route('platform.onboarding.complete'));
 
+    $gym = Gym::where('email', 'plantest@example.com')->first();
+    expect($gym)->not->toBeNull();
+
     $subscription = Subscription::where('gym_id', $gym->id)->latest()->first();
     expect($subscription)->not->toBeNull();
-    expect($subscription->metadata['plan'] ?? null)->toBe('professional');
+    expect($subscription->plan_id)->toBe($plan->id);
+    expect($subscription->metadata['plan'])->toBe($plan->slug);
 });
+

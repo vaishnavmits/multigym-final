@@ -17,6 +17,7 @@ use App\Http\Controllers\WorkoutPlanController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RevenueController;
 use App\Http\Controllers\LandingPageController;
+use App\Http\Controllers\SubscriptionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,7 +31,7 @@ Route::get('/', [LandingPageController::class, 'index']);
 | DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'demo.mode'])->group(function () {
+Route::middleware(['auth', 'demo.mode', 'subscription.access'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 });
@@ -61,9 +62,9 @@ Route::middleware(['auth','role:super_admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
 });
 
-Route::middleware(['auth','role:admin,owner'])->group(function () {
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('/revenue', [RevenueController::class, 'index'])->name('revenue.index');
+Route::middleware(['auth','role:admin,owner','subscription.access'])->group(function () {
+    Route::get('/reports', [ReportController::class, 'index'])->middleware(['subscription.access:reports'])->name('reports.index');
+    Route::get('/revenue', [RevenueController::class, 'index'])->middleware(['subscription.access:analytics'])->name('revenue.index');
 });
 
 /*
@@ -71,11 +72,11 @@ Route::middleware(['auth','role:admin,owner'])->group(function () {
 | ADMIN + OWNER
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:admin,owner','demo.mode'])->group(function () {
+Route::middleware(['auth','role:admin,owner','demo.mode','subscription.access'])->group(function () {
 
-    Route::resource('trainers', TrainerController::class);
+    Route::resource('trainers', TrainerController::class)->middleware(['subscription.limit:trainer']);
     Route::resource('memberships', MembershipController::class);
-    Route::resource('payments', PaymentController::class);
+    Route::resource('payments', PaymentController::class)->middleware(['subscription.access:basic_payments']);
 
     // ✅ PAYMENT EXTRA FEATURES
     Route::get('/payments/{id}/pdf', [PaymentController::class, 'downloadPdf'])
@@ -94,18 +95,18 @@ Route::middleware(['auth','role:admin,owner','demo.mode'])->group(function () {
 | ADMIN + OWNER + TRAINER
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:admin,super_admin,owner,trainer','demo.mode'])->group(function () {
+Route::middleware(['auth','role:admin,super_admin,owner,trainer','demo.mode','subscription.access'])->group(function () {
 
-    Route::resource('members', MemberController::class);
-    Route::resource('attendances', AttendanceController::class);
+    Route::resource('members', MemberController::class)->middleware(['subscription.limit:member']);
+    Route::resource('attendances', AttendanceController::class)->middleware(['subscription.access:attendance']);
 
     // Full access (create/edit/delete) to workout plans: Admin, Owner, Trainer
-    Route::get('/workout-plans/create', [WorkoutPlanController::class, 'create'])->name('workout-plans.create');
-    Route::post('/workout-plans', [WorkoutPlanController::class, 'store'])->name('workout-plans.store');
-    Route::get('/workout-plans/{workout_plan}/edit', [WorkoutPlanController::class, 'edit'])->name('workout-plans.edit');
-    Route::put('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'update'])->name('workout-plans.update');
-    Route::patch('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'update']);
-    Route::delete('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'destroy'])->name('workout-plans.destroy');
+    Route::get('/workout-plans/create', [WorkoutPlanController::class, 'create'])->middleware(['subscription.access:workout_plans'])->name('workout-plans.create');
+    Route::post('/workout-plans', [WorkoutPlanController::class, 'store'])->middleware(['subscription.access:workout_plans'])->name('workout-plans.store');
+    Route::get('/workout-plans/{workout_plan}/edit', [WorkoutPlanController::class, 'edit'])->middleware(['subscription.access:workout_plans'])->name('workout-plans.edit');
+    Route::put('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'update'])->middleware(['subscription.access:workout_plans'])->name('workout-plans.update');
+    Route::patch('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'update'])->middleware(['subscription.access:workout_plans']);
+    Route::delete('/workout-plans/{workout_plan}', [WorkoutPlanController::class, 'destroy'])->middleware(['subscription.access:workout_plans'])->name('workout-plans.destroy');
 });
 
 /*
@@ -113,7 +114,7 @@ Route::middleware(['auth','role:admin,super_admin,owner,trainer','demo.mode'])->
 | TRAINER DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:trainer','demo.mode'])->group(function () {
+Route::middleware(['auth','role:trainer','demo.mode','subscription.access'])->group(function () {
 
     Route::get('/trainer/dashboard', function () {
 
@@ -129,7 +130,7 @@ Route::middleware(['auth','role:trainer','demo.mode'])->group(function () {
 | OWNER DASHBOARD
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth','role:owner','demo.mode'])->group(function () {
+Route::middleware(['auth','role:owner','demo.mode','subscription.access'])->group(function () {
 
     Route::get('/owner/dashboard', fn() => view('owner.dashboard'))
         ->name('owner.dashboard');
@@ -140,7 +141,7 @@ Route::middleware(['auth','role:owner','demo.mode'])->group(function () {
 | MEMBER DASHBOARD + EXPIRY CHECK
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:member', 'check.expiry', 'demo.mode'])->group(function () {
+Route::middleware(['auth', 'role:member', 'check.expiry', 'demo.mode', 'subscription.access'])->group(function () {
 
     Route::get('/member/dashboard', function () {
         return view('member.dashboard');
@@ -155,7 +156,7 @@ Route::middleware(['auth', 'role:member', 'check.expiry', 'demo.mode'])->group(f
 | The controller itself scopes the data per role (all plans for Admin,
 | gym-only plans for Owner/Trainer, own plans only for Member).
 */
-Route::middleware(['auth','role:admin,super_admin,owner,trainer,member','check.expiry'])->group(function () {
+Route::middleware(['auth','role:admin,super_admin,owner,trainer,member','check.expiry','subscription.access'])->group(function () {
     Route::get('/workout-plans', [WorkoutPlanController::class, 'index'])->name('workout-plans.index');
     Route::get('/workout-plans/{id}', [WorkoutPlanController::class, 'show'])->name('workout-plans.show');
 });
@@ -168,6 +169,11 @@ Route::middleware(['auth','role:admin,super_admin,owner,trainer,member','check.e
 Route::get('/member/expired', function () {
     return view('member.expired');
 })->name('members.expired');
+
+Route::middleware(['auth', 'subscription.access'])->group(function () {
+    Route::get('/subscription/expired', [SubscriptionController::class, 'expired'])->name('subscription.expired');
+    Route::get('/subscription/upgrade', [SubscriptionController::class, 'upgrade'])->name('subscription.upgrade');
+});
 
 /*
 |--------------------------------------------------------------------------

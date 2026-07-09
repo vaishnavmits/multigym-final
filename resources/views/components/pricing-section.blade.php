@@ -70,7 +70,7 @@
                         </li>
                     </ul>
                     
-                    <a href="{{ route('platform.register') }}" class="mt-8 block w-full rounded-full border border-white/10 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20">
+                    <a href="{{ route('platform.register', ['plan_id' => $plans->where('slug', 'starter')->first()?->id ?? '']) }}" class="mt-8 block w-full rounded-full border border-white/10 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10 hover:border-white/20">
                         Get Started
                     </a>
                 </div>
@@ -134,7 +134,7 @@
                         </li>
                     </ul>
                     
-                    <a href="{{ route('platform.register') }}" class="mt-8 block w-full rounded-full bg-gradient-to-r from-cyan-500 via-cyan-400 to-cyan-500 px-6 py-3 text-center text-sm font-semibold text-slate-950 transition hover:brightness-110 shadow-lg shadow-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/50">
+                    <a href="{{ route('platform.register', ['plan_id' => $plans->where('slug', 'professional')->first()?->id ?? '']) }}" class="mt-8 block w-full rounded-full bg-gradient-to-r from-cyan-500 via-cyan-400 to-cyan-500 px-6 py-3 text-center text-sm font-semibold text-slate-950 transition hover:brightness-110 shadow-lg shadow-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/50">
                         Start Free Trial
                     </a>
                 </div>
@@ -192,7 +192,7 @@
                         </li>
                     </ul>
                     
-                    <a href="{{ route('platform.register') }}" class="mt-8 block w-full rounded-full border border-amber-500/50 bg-gradient-to-r from-amber-600/20 to-orange-600/20 px-6 py-3 text-center text-sm font-semibold text-amber-100 transition hover:from-amber-600/30 hover:to-orange-600/30 hover:border-amber-400/70">
+                    <a href="{{ route('platform.register', ['plan_id' => $plans->where('slug', 'enterprise')->first()?->id ?? '']) }}" class="mt-8 block w-full rounded-full border border-amber-500/50 bg-gradient-to-r from-amber-600/20 to-orange-600/20 px-6 py-3 text-center text-sm font-semibold text-amber-100 transition hover:from-amber-600/30 hover:to-orange-600/30 hover:border-amber-400/70">
                         Get Started
                     </a>
                 </div>

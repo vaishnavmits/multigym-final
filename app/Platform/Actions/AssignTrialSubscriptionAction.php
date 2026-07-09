@@ -18,11 +18,15 @@ class AssignTrialSubscriptionAction
                 'price' => 0.00,
                 'billing_interval' => 14,
                 'interval_unit' => 'days',
+                'member_limit' => 100,
+                'trainer_limit' => 5,
+                'branch_limit' => 1,
+                'trial_days' => 14,
+                'description' => 'Starter access for new gyms during the trial period.',
                 'features' => [
-                    'gym_dashboard',
                     'member_management',
-                    'trainer_management',
-                    'trial_support',
+                    'attendance',
+                    'basic_payments',
                 ],
                 'is_active' => true,
             ]
@@ -31,7 +35,7 @@ class AssignTrialSubscriptionAction
         return Subscription::create([
             'gym_id' => $gym->id,
             'plan_id' => $plan->id,
-            'status' => 'active',
+            'status' => 'trial',
             'starts_at' => Carbon::today(),
             'ends_at' => Carbon::today()->addDays(14),
             'metadata' => ['trial' => true, 'plan' => 'basic_trial'],

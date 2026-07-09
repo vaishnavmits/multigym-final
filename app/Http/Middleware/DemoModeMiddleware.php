@@ -19,8 +19,8 @@ class DemoModeMiddleware
                 ], 403);
             }
 
-            // For form submissions, redirect back with warning message
-            return redirect()->back()->with('demo_warning', 'Demo Mode: You cannot make changes to demo data. This is a read-only demonstration.');
+            // For form submissions, abort with 403 Forbidden
+            abort(403, 'Demo Mode: You cannot make changes to demo data. This is a read-only demonstration.');
         }
 
         return $next($request);
